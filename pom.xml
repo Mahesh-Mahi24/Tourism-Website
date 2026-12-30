@@ -18,6 +18,7 @@
     </properties>
 
     <build>
+        <finalName>tourism</finalName>
         <!-- Package the repository's existing static-site folders without requiring
              the project to be restructured into src/main/webapp. -->
         <plugins>
