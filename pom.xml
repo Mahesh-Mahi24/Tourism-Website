@@ -6,7 +6,7 @@
 
     <groupId>com.travelandtourism</groupId>
     <artifactId>tourism-website</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <packaging>war</packaging>
 
     <name>Travel and Tourism Website</name>
