@@ -7,10 +7,10 @@
     <groupId>com.travelandtourism</groupId>
     <artifactId>tourism-website</artifactId>
     <version>1.0.0</version>
-    <packaging>pom</packaging>
+    <packaging>war</packaging>
 
     <name>Travel and Tourism Website</name>
-    <description>Maven validation build for the static HTML, CSS and JavaScript website.</description>
+    <description>Travel and Tourism static website packaged as a deployable WAR archive.</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -18,48 +18,20 @@
     </properties>
 
     <build>
+        <!-- Package the repository's existing static-site folders without requiring
+             the project to be restructured into src/main/webapp. -->
         <plugins>
-            <!-- This repository is a static website, not a Java application.
-                 Validate the key website assets without inventing Java tests. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-antrun-plugin</artifactId>
-                <version>3.1.0</version>
-                <executions>
-                    <execution>
-                        <id>validate-website-files</id>
-                        <phase>validate</phase>
-                        <goals>
-                            <goal>run</goal>
-                        </goals>
-                        <configuration>
-                            <target name="validate-website-files">
-                                <fail message="Missing required website file: Html files/finalyear.html">
-                                    <condition>
-                                        <not>
-                                            <available file="${project.basedir}/Html files/finalyear.html"/>
-                                        </not>
-                                    </condition>
-                                </fail>
-                                <fail message="Missing required website file: CSS files/finalyear.css">
-                                    <condition>
-                                        <not>
-                                            <available file="${project.basedir}/CSS files/finalyear.css"/>
-                                        </not>
-                                    </condition>
-                                </fail>
-                                <fail message="Missing required website file: JavaScript/finalyear.js">
-                                    <condition>
-                                        <not>
-                                            <available file="${project.basedir}/JavaScript/finalyear.js"/>
-                                        </not>
-                                    </condition>
-                                </fail>
-                                <echo message="Website asset validation passed."/>
-                            </target>
-                        </configuration>
-                    </execution>
-                </executions>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <warSourceDirectory>${project.basedir}</warSourceDirectory>
+                    <warSourceExcludes>
+                        .git/**,target/**,pom.xml,README.md
+                    </warSourceExcludes>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
             </plugin>
         </plugins>
     </build>
