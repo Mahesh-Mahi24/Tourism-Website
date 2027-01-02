@@ -21,15 +21,34 @@
     const dateLabel = el("label", "", "Travel date");
     const date = el("input"); date.type = "date"; date.required = true; date.min = new Date(Date.now() + 86400000).toISOString().slice(0,10);
     dateLabel.append(date);
-    const quantityLabel = el("label", "", "Quantity");
+    const quantityLabel = el("label", "", product.type === "PARTNER_HOTEL" ? "Rooms" : product.type === "PARTNER_CAB" ? "Passengers" : "Quantity");
     const quantity = el("input"); quantity.type = "number"; quantity.min = "1"; quantity.max = "12"; quantity.value = "1"; quantity.required = true;
-    quantityLabel.append(quantity); controls.append(dateLabel, quantityLabel); card.append(controls);
+    quantityLabel.append(quantity); controls.append(dateLabel, quantityLabel);
+    const extra = {};
+    let checkOut, guests, pickup, dropoff, pickupTime;
+    if (product.type === "PARTNER_HOTEL") {
+      const endLabel=el("label","","Check-out date");checkOut=el("input");checkOut.type="date";checkOut.required=true;checkOut.min=date.min;
+      date.addEventListener("change",()=>{checkOut.min=date.value;});endLabel.append(checkOut);
+      const guestLabel=el("label","","Guests");guests=el("input");guests.type="number";guests.min="1";guests.max="20";guests.value="2";guests.required=true;guestLabel.append(guests);
+      controls.append(endLabel,guestLabel);
+    }
+    if (product.type === "PARTNER_CAB") {
+      const pickupLabel=el("label","","Pickup location");pickup=el("input");pickup.type="text";pickup.maxLength=240;pickup.required=true;pickup.placeholder="Pickup address";pickupLabel.append(pickup);
+      const dropLabel=el("label","","Drop-off location");dropoff=el("input");dropoff.type="text";dropoff.maxLength=240;dropoff.required=true;dropoff.placeholder="Destination address";dropLabel.append(dropoff);
+      const timeLabel=el("label","","Pickup time");pickupTime=el("input");pickupTime.type="time";pickupTime.required=true;timeLabel.append(pickupTime);
+      controls.append(pickupLabel,dropLabel,timeLabel);
+    }
+    card.append(controls);
     const button = el("button", "live-offer__book", "Continue to secure checkout");
     button.type = "button"; button.disabled = product.availableUnits < 1;
     button.addEventListener("click", async () => {
       if (!date.value || !quantity.reportValidity()) { date.reportValidity(); return; }
       button.disabled = true; button.textContent = "Preparing secure checkout…";
-      try { await window.TravelAPI.startCheckout(product.id, Number(quantity.value), date.value); }
+      if (product.type === "PARTNER_HOTEL" && (!checkOut.value || checkOut.value <= date.value || !guests.reportValidity())) { if(!checkOut.value || checkOut.value <= date.value) checkOut.reportValidity(); return; }
+      if (product.type === "PARTNER_CAB" && (!pickup.reportValidity() || !dropoff.reportValidity() || !pickupTime.reportValidity())) return;
+      if (product.type === "PARTNER_HOTEL") Object.assign(extra,{endDate:checkOut.value,guestCount:Number(guests.value)});
+      if (product.type === "PARTNER_CAB") Object.assign(extra,{pickupLocation:pickup.value,dropoffLocation:dropoff.value,serviceTime:pickupTime.value});
+      try { await window.TravelAPI.startCheckout(product.id, Number(quantity.value), date.value, extra); }
       catch (error) { window.alert(error.message); }
       finally { button.disabled = false; button.textContent = "Continue to secure checkout"; }
     });

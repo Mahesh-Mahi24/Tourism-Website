@@ -4,7 +4,7 @@ Java 17 / Spring Boot API for first-party travel packages and partner-supplied h
 
 ## Implemented in this first backend slice
 - Customer registration and login with BCrypt password hashing and short-lived signed JWTs.
-- Public catalogue for own packages and partner inventory.
+- Public catalogue for own packages and partner inventory, with hotel check-in/check-out and guest details plus cab pickup/drop-off/time details.
 - Authenticated checkout: server-side price calculation, inventory reservation, booking creation and server-created Razorpay Order.
 - Server-side Razorpay checkout signature verification.
 - Signed webhook processing for captured/failed payment events.
