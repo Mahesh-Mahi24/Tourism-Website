@@ -26,7 +26,7 @@ Java 17 / Spring Boot API for first-party travel packages and partner-supplied h
 - `POST /api/bookings/verify-payment` — Bearer token; Razorpay Checkout response values.
 - `GET /api/bookings/mine` — Bearer token.
 - `POST /api/payments/razorpay/webhook` — configure this endpoint in Razorpay Dashboard.
-- `POST /api/admin/products` — ADMIN role only.\n- `PATCH /api/admin/bookings/{reference}/partner-confirmation?confirmed=true` — ADMIN role only; records the supplier confirmation after the operator has actually received it.
+- `GET /api/admin/products` and `POST /api/admin/products` — ADMIN role only.\n- `GET /api/admin/bookings` and `PATCH /api/admin/bookings/{reference}/partner-confirmation?confirmed=true` — ADMIN role only.\n- `PATCH /api/admin/bookings/{reference}/partner-confirmation?confirmed=true` — ADMIN role only; records the supplier confirmation after the operator has actually received it.
 
 Never accept a payable amount from the browser. Do not fulfil from the browser callback alone. The checkout signature is verified server-side and the payment is fetched from Razorpay to confirm it is captured and belongs to the same order. Payment webhooks are signature-checked and deduplicated by event ID. Configure the payment.captured and payment.failed webhook events in Razorpay Test Mode before testing.
 

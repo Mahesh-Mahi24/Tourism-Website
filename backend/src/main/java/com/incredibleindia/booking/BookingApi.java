@@ -146,7 +146,7 @@ class RazorpayWebhookApi {
 class AdminProductsApi {
  private final ProductRepository products;AdminProductsApi(ProductRepository p){products=p;}
  record ProductRequest(@NotBlank @Size(max=180) String name,@NotBlank @Size(max=4000) String description,@NotNull ProductType type,@Size(max=180) String supplierName,@NotNull @DecimalMin("1.00") BigDecimal unitPrice,@Pattern(regexp="INR") String currency,@Min(0) int availableUnits){}
- @PostMapping TravelProduct create(@Valid @RequestBody ProductRequest r){TravelProduct p=new TravelProduct();p.name=r.name();p.description=r.description();p.type=r.type();p.supplierName=r.supplierName();p.unitPrice=r.unitPrice();p.currency=r.currency()==null?"INR":r.currency();p.availableUnits=r.availableUnits();return products.save(p);}
+ @GetMapping List<TravelProduct> all(){return products.findAll();}\n @PostMapping TravelProduct create(@Valid @RequestBody ProductRequest r){TravelProduct p=new TravelProduct();p.name=r.name();p.description=r.description();p.type=r.type();p.supplierName=r.supplierName();p.unitPrice=r.unitPrice();p.currency=r.currency()==null?"INR":r.currency();p.availableUnits=r.availableUnits();return products.save(p);}
  @PatchMapping("/{id}/availability") TravelProduct stock(@PathVariable UUID id,@RequestParam @Min(0) int units){TravelProduct p=products.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));p.availableUnits=units;return products.save(p);}
  @PatchMapping("/{id}/active") TravelProduct active(@PathVariable UUID id,@RequestParam boolean active){TravelProduct p=products.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));p.active=active;return products.save(p);}
 }
@@ -154,6 +154,9 @@ class AdminProductsApi {
 @RestController @RequestMapping("/api/admin/bookings") @PreAuthorize("hasRole('ADMIN')")
 class AdminBookingsApi {
  private final BookingRepository bookings;AdminBookingsApi(BookingRepository b){bookings=b;}
+ @GetMapping @Transactional(readOnly=true) List<Map<String,Object>> all(){
+  return bookings.findAll().stream().map(b->Map.<String,Object>of("bookingReference",b.bookingReference,"customerName",b.customer.fullName,"customerEmail",b.customer.email,"productName",b.product.name,"productType",b.product.type.name(),"travelDate",b.travelDate,"quantity",b.quantity,"totalAmount",b.totalAmount,"currency",b.currency,"status",b.status.name(),"fulfilmentStatus",b.fulfilmentStatus.name())).toList();
+ }
  @PatchMapping("/{reference}/partner-confirmation")
  Map<String,String> partnerConfirmation(@PathVariable String reference,@RequestParam boolean confirmed){
   Booking b=bookings.findByBookingReference(reference).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
