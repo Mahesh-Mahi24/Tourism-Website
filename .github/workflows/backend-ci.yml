@@ -2,7 +2,7 @@ name: Backend CI
 on:
   push:
     paths:
-      - "backend/**"
+      - "backend/**"\n      - "JavaScript/**"\n      - "Html files/**"
       - ".github/workflows/backend-ci.yml"
   pull_request:
     paths:
