@@ -146,7 +146,8 @@ class RazorpayWebhookApi {
 class AdminProductsApi {
  private final ProductRepository products;AdminProductsApi(ProductRepository p){products=p;}
  record ProductRequest(@NotBlank @Size(max=180) String name,@NotBlank @Size(max=4000) String description,@NotNull ProductType type,@Size(max=180) String supplierName,@NotNull @DecimalMin("1.00") BigDecimal unitPrice,@Pattern(regexp="INR") String currency,@Min(0) int availableUnits){}
- @GetMapping List<TravelProduct> all(){return products.findAll();}\n @PostMapping TravelProduct create(@Valid @RequestBody ProductRequest r){TravelProduct p=new TravelProduct();p.name=r.name();p.description=r.description();p.type=r.type();p.supplierName=r.supplierName();p.unitPrice=r.unitPrice();p.currency=r.currency()==null?"INR":r.currency();p.availableUnits=r.availableUnits();return products.save(p);}
+ @GetMapping List<TravelProduct> all(){return products.findAll();}
+ @PostMapping TravelProduct create(@Valid @RequestBody ProductRequest r){TravelProduct p=new TravelProduct();p.name=r.name();p.description=r.description();p.type=r.type();p.supplierName=r.supplierName();p.unitPrice=r.unitPrice();p.currency=r.currency()==null?"INR":r.currency();p.availableUnits=r.availableUnits();return products.save(p);}
  @PatchMapping("/{id}/availability") TravelProduct stock(@PathVariable UUID id,@RequestParam @Min(0) int units){TravelProduct p=products.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));p.availableUnits=units;return products.save(p);}
  @PatchMapping("/{id}/active") TravelProduct active(@PathVariable UUID id,@RequestParam boolean active){TravelProduct p=products.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));p.active=active;return products.save(p);}
 }
