@@ -3,30 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sign in or Join | Incredible India</title>
+    <title>Your account | Incredible India</title>
     <meta name="description" content="Sign in or create an account to continue exploring Incredible India.">
-    <meta name="theme-color" content="#172c3d">
+    <meta name="theme-color" content="#152a36">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS%20files/finalyear-sign%20in-page.css">
-    <link rel="stylesheet" href="../CSS%20files/premium-redesign.css">
+    <link rel="stylesheet" href="../CSS%20files/professional-experience.css">
     <script src="https://kit.fontawesome.com/64d58efce2.js"crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   
   </head>
-  <body>
+  <body class="auth-page">
+    <header class="auth-topbar">
+      <a class="site-brand" href="finalyear.html" aria-label="Incredible India home"><span class="site-brand__mark"><span>I</span></span><span class="site-brand__name">Incredible India</span></a>
+      <a href="finalyear.html">Return to the experience&nbsp; ↗</a>
+    </header>
     <div class="container">
       <div class="forms-container">
         <div class="signin-signup">
-          <form action="" class="sign-in-form">
+          <form action="" class="sign-in-form" novalidate>
             <h2 class="title">Sign In</h2>
             <div class="input-field">
               <i class="fas fa-user"></i>
-              <input type="text" placeholder="Username" aria-label="Username" autocomplete="username" />
+              <input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required />
             </div>
             <div class="input-field">
               <i class="fas fa-lock"></i>
-              <input type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" />
+              <input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required />
             </div>
-            <a class="btn solid" href="finalyear-destinations.html">Login</a>
+            <button class="btn solid" type="submit">Sign In</button><p class="auth-feedback" data-auth-feedback role="status" aria-live="polite"></p>
 
             <p class="social-text">Or Sign in with social platforms</p>
             <div class="social-media">
@@ -46,21 +53,21 @@
           </form>
 
 
-          <form action="" class="sign-up-form">
+          <form action="" class="sign-up-form" novalidate>
             <h2 class="title">Sign Up</h2>
             <div class="input-field">
               <i class="fas fa-user"></i>
-              <input type="text" placeholder="Username" aria-label="Create a username" autocomplete="username" />
+              <input type="text" name="fullName" placeholder="Full name" aria-label="Full name" autocomplete="name" required maxlength="120" />
             </div>
             <div class="input-field">
               <i class="fas fa-envelope"></i>
-              <input type="email" placeholder="Email" aria-label="Email address" autocomplete="email" />
+              <input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required />
             </div>
             <div class="input-field">
               <i class="fas fa-lock"></i>
-              <input type="password" placeholder="Create a password" aria-label="Create a password" autocomplete="new-password" />
+              <input type="password" name="password" placeholder="Create a password (12+ characters)" aria-label="Create a password" autocomplete="new-password" minlength="12" maxlength="72" required />
             </div>
-            <input type="submit" value="Sign Up" class="btn solid" />
+            <button type="submit" class="btn solid">Create account</button><p class="auth-feedback" data-auth-feedback role="status" aria-live="polite"></p>
 
             <p class="social-text">Or Sign up with social platforms</p>
             <div class="social-media">
@@ -85,7 +92,7 @@
         <div class="panel left-panel">
             <div class="content">
                 <h3>New here?</h3>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio minus natus est.</p>
+                <p>Create an account to save the places you love and keep your travel plans together.</p>
                 <button class="btn transparent" id="sign-up-btn">Sign Up</button>
             </div>
             <img src="../Images/log.svg" class="image" alt="">
@@ -94,7 +101,7 @@
         <div class="panel right-panel">
             <div class="content">
                 <h3>One of us?</h3>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio minus natus est.</p>
+                <p>Welcome back. Sign in to continue exploring your next journey through India.</p>
                 <button class="btn transparent" id="sign-in-btn">Sign In</button>
             </div>
             <img src="../Images/register.svg" class="image" alt="">
@@ -103,5 +110,6 @@
     </div>
 
     <script src="../JavaScript/finalyear-sign%20in-page.js"></script>
+    <script src="../JavaScript/api-client.js"></script>
   </body>
 </html>

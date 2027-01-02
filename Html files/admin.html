@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operations desk | Incredible India</title><meta name="theme-color" content="#152a36">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS%20files/professional-experience.css">
+<style>
+.admin-page{min-height:100vh;background:var(--ii-paper)}.admin-page .auth-topbar{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(22px,5vw,72px);color:#fff;background:var(--ii-ink)}.admin-page .auth-topbar a{color:#fff;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.admin-main{width:min(1280px,100%);margin:auto;padding:54px 24px}.admin-main h1{font:500 clamp(42px,6vw,66px)/1 var(--ii-serif);color:var(--ii-ink)}.admin-grid{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.5fr);gap:24px;align-items:start}.admin-panel{padding:24px;background:#fff;border:1px solid var(--ii-line)}.admin-panel h2{font:500 28px var(--ii-serif);margin:0 0 20px}.admin-form{display:grid;gap:12px}.admin-form label{display:grid;gap:5px;color:var(--ii-muted);font-size:11px;font-weight:700}.admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:11px;border:1px solid var(--ii-line);background:#fff;color:var(--ii-ink);font:inherit}.admin-form button,.admin-action{min-height:42px;padding:0 16px;color:#fff;background:var(--ii-ink);border:0;cursor:pointer;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.admin-list{display:grid;gap:10px}.admin-row{display:flex;justify-content:space-between;gap:14px;padding:16px;border:1px solid var(--ii-line)}.admin-row h3{margin:0;font:500 21px var(--ii-serif)}.admin-row p{margin:4px 0;color:var(--ii-muted);font-size:11px}.admin-row button{align-self:center}.admin-message{min-height:22px;color:var(--ii-muted);font-size:12px}.admin-message.error{color:#a33b2f}.admin-section{margin-top:30px}@media(max-width:850px){.admin-grid{grid-template-columns:1fr}}@media(max-width:560px){.admin-row{flex-direction:column}.admin-row button{align-self:stretch}}
+</style></head>
+<body class="admin-page">
+<header class="auth-topbar"><a class="site-brand" href="finalyear.html"><span class="site-brand__mark"><span>I</span></span><span class="site-brand__name">Incredible India</span></a><a href="finalyear.html">Back to storefront ↗</a></header>
+<main class="admin-main"><p class="ii-kicker">Private operations</p><h1>Operations desk</h1><p class="admin-message" id="adminMessage" role="status">Loading protected workspace…</p>
+<div class="admin-grid">
+<section class="admin-panel"><h2>Create an offer</h2>
+<form id="productForm" class="admin-form">
+<label>Offer name<input name="name" maxlength="180" required></label>
+<label>Description<textarea name="description" rows="4" maxlength="4000" required></textarea></label>
+<label>Offer type<select name="type" required><option value="OWN_PACKAGE">Our travel package</option><option value="PARTNER_HOTEL">Partner hotel</option><option value="PARTNER_CAB">Partner cab</option><option value="PARTNER_EXPERIENCE">Partner experience</option></select></label>
+<label>Supplier name (partner offers)<input name="supplierName" maxlength="180"></label>
+<label>Price (INR)<input name="unitPrice" type="number" min="1" step="0.01" required></label>
+<label>Available units<input name="availableUnits" type="number" min="0" step="1" value="1" required></label>
+<button type="submit">Publish offer</button></form></section>
+<div>
+<section class="admin-panel"><h2>Catalogue & inventory</h2><div id="adminProducts" class="admin-list">Loading offers…</div></section>
+<section class="admin-panel admin-section"><h2>Bookings & partner fulfilment</h2><div id="adminBookings" class="admin-list">Loading bookings…</div></section>
+</div></div></main>
+<script src="../JavaScript/api-client.js"></script><script src="../JavaScript/admin.js"></script>
+</body></html>

@@ -1,3 +1,31 @@
+# Incredible India — travel commerce platform
+
+A premium travel storefront for curated first-party India packages and selected third-party hotels, transport and experiences.
+
+## Project layout
+- `Html files/`, `CSS files/`, `JavaScript/`, `Images/`: storefront and customer-facing pages.
+- `backend/`: Java 17 / Spring Boot API, PostgreSQL/Flyway migrations, Docker Compose and Razorpay integration.
+- `.github/workflows/backend-ci.yml`: Maven package and storefront JavaScript syntax checks.
+
+## Run the storefront
+Serve the repository root using VS Code Live Server or another static HTTP server. Open `Html files/finalyear.html`. The API client defaults to `http://localhost:8080`; configure `window.TRAVEL_API_BASE` before loading `JavaScript/api-client.js` when deploying.
+
+## Run the booking API
+See [backend setup and API documentation](backend/README.md). In brief:
+1. Install Java 17+, Maven 3.9+ and Docker.
+2. In `backend/`, copy `.env.example` to `.env` and set local DB/JWT/Razorpay Test Mode values.
+3. Run `docker compose up --build`.
+4. Create a customer account through the storefront. Promote a verified operator account to ADMIN using the restricted SQL instruction in backend docs.
+5. Publish own packages and partner inventory through the protected operations page at `Html files/admin.html`.
+
+## Transaction and supplier boundaries
+- Razorpay order creation, server-side signature and captured-amount verification, signed webhooks and retrying a pending order are implemented in the API.
+- Only enable Test Mode until merchant onboarding, refund/cancellation policy, reconciliation and security review are complete.
+- Partner products are separately typed and require operator confirmation after payment. Automated third-party hotel/transport bookings cannot be enabled until the supplier has been selected and has provided an approved API contract and credentials.
+
+## Current status
+The implementation is under review in [PR #3](https://github.com/Mahesh-Mahi24/Tourism-Website/pull/3). Do not deploy to production or enable live payments until the end-to-end checklist in the backend README has passed.
+
 ![image](https://github.com/user-attachments/assets/c13ab44b-a400-41bf-bde4-a8ab2c521c2c)
 ![image](https://github.com/user-attachments/assets/7ca7f1b0-fa92-44d2-97e1-523711be5d0c)
 ![image](https://github.com/user-attachments/assets/7118af4d-bd54-4108-96d1-31fe1ea5eae4)
