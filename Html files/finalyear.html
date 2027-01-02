@@ -1,10 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Incredible India</title>
+    <title>Incredible India | Discover the Extraordinary</title>
+    <meta name="description" content="Discover India through unforgettable destinations, local stays, dining and travel experiences.">
+    <meta name="theme-color" content="#172c3d">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS%20files/finalyear.css">
+    <link rel="stylesheet" href="../CSS%20files/premium-redesign.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 </head>
 <body>
@@ -17,7 +23,7 @@
             <a href="#" class="nav-link animate__animated animate__fadeIn">About</a>
         </nav>
         <div class="search-bar animate__animated animate__fadeIn">
-            <input type="text" placeholder="Search destinations" >
+            <input type="search" placeholder="Search destinations" aria-label="Search destinations">
             <button>Search</button>
         </div>
     </header>
@@ -27,10 +33,10 @@
         <div class="destinations" id="destinationsContainer"></div>
         <button class="show-more-btn animate__animated animate__fadeInUp" id="showMoreBtn">Show More</button>
 
-        <h2 class="animate__animated animate__fadeInDown">What Our Customers Say</h2>
+        <h2 id="reviews" class="animate__animated animate__fadeInDown">Stories from our travellers</h2>
         <div class="reviews" id="reviewsContainer"></div>
 
-        <h2 class="animate__animated animate__fadeInDown">Gallery</h2>
+        <h2 id="gallery" class="animate__animated animate__fadeInDown">A glimpse of India</h2>
         <div class="gallery" id="galleryContainer"></div>
     </main>
 
