@@ -79,7 +79,7 @@ class BookingOperations {
   if(quantity<1||quantity>12||date==null||date.isBefore(LocalDate.now()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Select a valid future date and quantity (1–12).");
   AppUser user=users.findById(userId).orElseThrow(()->new ResponseStatusException(HttpStatus.UNAUTHORIZED));
   TravelProduct p=products.findLockedById(productId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Product not found."));
-  if(!p.active())throw new ResponseStatusException(HttpStatus.GONE,"This offer is no longer available.");
+  if(!p.active())throw new ResponseStatusException(HttpStatus.GONE,"This offer is no longer available.");\n  if(!"INR".equals(p.currency()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Only INR payments are currently enabled.");
   if(p.available()<quantity)throw new ResponseStatusException(HttpStatus.CONFLICT,"Not enough availability.");
   p.availableUnits-=quantity;
   BigDecimal total=p.price().multiply(BigDecimal.valueOf(quantity));

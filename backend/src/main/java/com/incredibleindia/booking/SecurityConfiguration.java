@@ -31,10 +31,10 @@ class SecurityConfiguration {
   return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
  }
  @Bean JwtTokenService jwtTokenService(SecretKey key,@Value("${app.jwt.expiration-minutes:30}") long minutes){return new JwtTokenService(key,minutes);}
- @Bean SecurityFilterChain security(HttpSecurity http,JwtRequestFilter filter)throws Exception{
+ @Bean SecurityFilterChain security(HttpSecurity http,JwtTokenService jwt,UserRepository users)throws Exception{
   return http.csrf(c->c.disable()).cors(c->{}).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
    .authorizeHttpRequests(a->a.requestMatchers("/api/auth/**","/api/catalog/**","/api/payments/razorpay/webhook","/actuator/health/**").permitAll().requestMatchers(HttpMethod.OPTIONS,"/**").permitAll().anyRequest().authenticated())
-   .addFilterBefore(filter,UsernamePasswordAuthenticationFilter.class).build();
+   .addFilterBefore(new JwtRequestFilter(jwt,users),UsernamePasswordAuthenticationFilter.class).build();
  }
  @Bean CorsConfigurationSource cors(@Value("${app.frontend-origin}") String origin){
   CorsConfiguration c=new CorsConfiguration();c.setAllowedOrigins(List.of(origin));c.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));c.setAllowedHeaders(List.of("Authorization","Content-Type","X-Request-Id"));c.setAllowCredentials(false);
