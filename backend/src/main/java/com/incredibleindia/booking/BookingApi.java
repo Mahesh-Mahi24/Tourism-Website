@@ -55,7 +55,7 @@ class RazorpayGateway {
  Order create(BigDecimal amount,String currency,String receipt){
   if(keyId.isBlank()||keySecret.isBlank())throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"Online payments are not configured yet.");
   long minor=amount.movePointRight(2).longValueExact();
-  JsonNode n=http.post().uri("/orders").body(Map.of("amount",minor,"currency",currency,"receipt",receipt,"payment_capture",1)).retrieve().body(JsonNode.class);
+  JsonNode n=http.post().uri("/orders").body(Map.of("amount",minor,"currency",currency,"receipt",receipt)).retrieve().body(JsonNode.class);
   return new Order(n.path("id").asText(),n.path("amount").asLong(),n.path("currency").asText());
  }
  boolean checkoutValid(String order,String payment,String signature){return safeEquals(hmac(keySecret,order+"|"+payment),signature);}
@@ -158,7 +158,7 @@ class AdminBookingsApi {
  @GetMapping @Transactional(readOnly=true) List<Map<String,Object>> all(){
   return bookings.findAll().stream().map(b->Map.<String,Object>ofEntries(Map.entry("bookingReference",b.bookingReference),Map.entry("customerName",b.customer.fullName),Map.entry("customerEmail",b.customer.email),Map.entry("productName",b.product.name),Map.entry("productType",b.product.type.name()),Map.entry("travelDate",b.travelDate),Map.entry("quantity",b.quantity),Map.entry("totalAmount",b.totalAmount),Map.entry("currency",b.currency),Map.entry("status",b.status.name()),Map.entry("fulfilmentStatus",b.fulfilmentStatus.name()))).toList();
  }
- @PatchMapping("/{reference}/partner-confirmation")
+ @Transactional\n @PatchMapping("/{reference}/partner-confirmation")
  Map<String,String> partnerConfirmation(@PathVariable String reference,@RequestParam boolean confirmed){
   Booking b=bookings.findByBookingReference(reference).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
   if(b.status!=BookingStatus.CONFIRMED)throw new ResponseStatusException(HttpStatus.CONFLICT,"Only paid bookings can be sent for partner confirmation.");
