@@ -148,7 +148,7 @@ button, a { -webkit-tap-highlight-color:transparent; }
 .auth-page { min-height:100vh; background:var(--ii-paper); }
 .auth-page .auth-topbar { display:flex; align-items:center; justify-content:space-between; padding:22px clamp(22px,5vw,72px); color:#fff; background:var(--ii-ink); }
 .auth-page .auth-topbar a { color:#fff; font-size:10px; font-weight:700; letter-spacing:.14em; text-decoration:none; text-transform:uppercase; }
-.auth-page .container { position:relative; display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 82px); padding:52px 24px; overflow:hidden; background:linear-gradient(115deg,rgba(16,35,45,.88),rgba(16,35,45,.36)),url("../Images/signin-background.jpg") center/cover no-repeat; }
+.auth-page .container { position:relative; display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 82px); padding:52px 24px; overflow:hidden; background:linear-gradient(115deg,rgba(16,35,45,.88),rgba(16,35,45,.36)),url("../Images/hero-banner.jpg") center/cover no-repeat; }
 .auth-page .forms-container { position:relative; width:min(1080px,100%); min-height:620px; overflow:hidden; background:#fff; border-radius:3px; box-shadow:0 30px 90px rgba(0,0,0,.22); }
 .auth-page .forms-container::before { position:absolute; inset:0 auto 0 0; width:39%; content:""; background:linear-gradient(145deg,rgba(21,42,54,.97),rgba(32,61,75,.9)),url("../Images/hero-banner.jpg") center/cover; }
 .auth-page .signin-signup { left:69%; width:62%; }
