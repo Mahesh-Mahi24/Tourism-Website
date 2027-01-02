@@ -58,6 +58,10 @@ class RazorpayGateway {
   return new Order(n.path("id").asText(),n.path("amount").asLong(),n.path("currency").asText());
  }
  boolean checkoutValid(String order,String payment,String signature){return safeEquals(hmac(keySecret,order+"|"+payment),signature);}
+ boolean paymentCapturedForOrder(String paymentId,String orderId){
+  JsonNode payment=http.get().uri("/payments/{id}",paymentId).retrieve().body(JsonNode.class);
+  return payment!=null && "captured".equals(payment.path("status").asText()) && orderId.equals(payment.path("order_id").asText());
+ }
  boolean webhookValid(String raw,String signature){return !webhookSecret.isBlank()&&safeEquals(hmac(webhookSecret,raw),signature);}
  String keyId(){return keyId;}
  private String hmac(String secret,String body){
@@ -92,7 +96,7 @@ class BookingOperations {
   PaymentRecord p=payments.findByRazorpayOrderId(order).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Payment order not found."));
   Booking b=p.booking;if(!b.customer.id().equals(userId))throw new ResponseStatusException(HttpStatus.FORBIDDEN);
   if(!gateway.checkoutValid(order,payment,signature))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Payment signature verification failed.");
-  p.captured(payment);b.status=BookingStatus.CONFIRMED;
+  if(!gateway.paymentCapturedForOrder(payment,order))throw new ResponseStatusException(HttpStatus.CONFLICT,"Payment is not captured yet. Your booking will update after payment confirmation.");\n  p.captured(payment);b.status=BookingStatus.CONFIRMED;
  }
  @Transactional void webhook(String eventId,String order,String payment,String event){
   PaymentRecord p=payments.findByRazorpayOrderId(order).orElse(null);if(p==null)return;

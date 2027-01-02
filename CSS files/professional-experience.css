@@ -245,3 +245,23 @@ button, a { -webkit-tap-highlight-color:transparent; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+
+/* Live catalogue and transactional checkout */
+.live-offers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.live-offer { display:flex; flex-direction:column; min-width:0; padding:24px; background:#fff; border:1px solid var(--ii-line); box-shadow:0 8px 28px rgba(21,42,54,.045); }
+.live-offer__type { color:var(--ii-copper-dark); font-size:9px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+.live-offer h3 { margin:10px 0; color:var(--ii-ink); font:500 27px/1.05 var(--ii-serif); }
+.live-offer__description { flex:1; color:var(--ii-muted); font-size:12px; line-height:1.8; }
+.live-offer__price { margin:16px 0; color:var(--ii-ink); font-size:20px; font-weight:800; }
+.live-offer__price small { display:block; color:var(--ii-muted); font-size:9px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; }
+.live-offer__controls { display:grid; grid-template-columns:1fr 86px; gap:10px; margin:12px 0; }
+.live-offer__controls label { color:var(--ii-muted); font-size:10px; font-weight:700; }
+.live-offer__controls input { display:block; width:100%; min-width:0; height:42px; margin-top:5px; padding:0 9px; border:1px solid var(--ii-line); background:#fff; color:var(--ii-ink); }
+.live-offer__book { min-height:46px; color:#fff; background:var(--ii-ink); border:0; cursor:pointer; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.live-offer__book:disabled { opacity:.55; cursor:wait; }
+.live-offers__state { grid-column:1/-1; padding:28px; color:var(--ii-muted); text-align:center; background:#fff; border:1px solid var(--ii-line); }
+.live-offer__notice { margin:10px 0 0; color:var(--ii-muted); font-size:10px; line-height:1.6; }
+.auth-feedback { max-width:390px; min-height:20px; color:#a33b2f; font-size:12px; }
+.auth-feedback.is-error { color:#a33b2f; }
+@media(max-width:900px){.live-offers{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:560px){.live-offers{grid-template-columns:1fr;}}
