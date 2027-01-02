@@ -3,20 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="finalyear-destinations.css" class="css">
-    <link rel="stylesheet" href="jquery.flipster.min.css" class="css">
+    <title>Explore India | Incredible India</title>
+    <meta name="description" content="Explore iconic Indian destinations and find inspiration for your next journey.">
+    <meta name="theme-color" content="#172c3d">
+    <link rel="stylesheet" href="../CSS%20files/finalyear-destinations.css">
+    <link rel="stylesheet" href="../CSS%20files/premium-redesign.css">
+    <link rel="stylesheet" href="../CSS%20files/jquery.flipster.min.css">
 </head>
 <body>
+    <header class="destination-header">
+        <div class="logo">Incredible India</div>
+        <nav aria-label="Main navigation">
+            <a class="nav-link" href="finalyear.html">Home</a>
+            <a class="nav-link" href="#destination-carousel" aria-current="page">Destinations</a>
+            <a class="nav-link" href="finalyear-sign%20in-page.html">Sign in</a>
+        </nav>
+    </header>
 
-    <h1>Begin Your Journey With Us</h1>
+    <h1 id="destination-carousel">Begin your journey with us</h1>
     <div class="hero">
         <div class="carousel">
             <ul>
                 <li>
                     <div class="image-container">
                         <h3 class="image-name" style="color: white;">Taj Mahal</h3>
-                        <img src="images/Tourism Pictures/taj-mahal.avif" alt="Taj Mahal">
+                        <img src="../Images/taj-mahal.avif" alt="Taj Mahal">
                     </div>
                 </li>
 
@@ -32,7 +43,7 @@
                 <li>
                     <div class="image-container">
                         <h3 class="image-name" style="color: white;">Goa</h3>
-                        <img src="images/Tourism Pictures/goa-beaches.jpg" alt="Goa">
+                        <img src="images/Tourism Pictures/goa-beaches.jpg" alt="Varanasi ghats">
                     </div>
                 </li>
 
@@ -203,7 +214,7 @@
 
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="finalyear-destinations.js"></script>
+    <script src="../JavaScript/finalyear-destinations.js"></script>
     <script>
         $('.carousel').flipster({
             style:'carousel',
