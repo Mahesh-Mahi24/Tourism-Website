@@ -72,13 +72,13 @@ class RazorpayGateway {
 }
 @Service
 class BookingOperations {
- private final UserRepository users;private final ProductRepository products;private final BookingRepository bookings;private final PaymentRepository payments;private final RazorpayGateway gateway;
- BookingOperations(UserRepository u,ProductRepository p,BookingRepository b,PaymentRepository pay,RazorpayGateway g){users=u;products=p;bookings=b;payments=pay;gateway=g;}
+ private final UserRepository users;private final ProductRepository products;private final BookingRepository bookings;private final PaymentRepository payments;private final WebhookEventRepository events;private final RazorpayGateway gateway;
+ BookingOperations(UserRepository u,ProductRepository p,BookingRepository b,PaymentRepository pay,WebhookEventRepository e,RazorpayGateway g){users=u;products=p;bookings=b;payments=pay;events=e;gateway=g;}
  record Checkout(UUID bookingId,String bookingReference,String razorpayOrderId,String razorpayKeyId,long amount,String currency,String productName){}
  @Transactional Checkout checkout(UUID userId,UUID productId,int quantity,LocalDate date){
   if(quantity<1||quantity>12||date==null||date.isBefore(LocalDate.now()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Select a valid future date and quantity (1–12).");
   AppUser user=users.findById(userId).orElseThrow(()->new ResponseStatusException(HttpStatus.UNAUTHORIZED));
-  TravelProduct p=products.findById(productId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Product not found."));
+  TravelProduct p=products.findLockedById(productId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Product not found."));
   if(!p.active())throw new ResponseStatusException(HttpStatus.GONE,"This offer is no longer available.");
   if(p.available()<quantity)throw new ResponseStatusException(HttpStatus.CONFLICT,"Not enough availability.");
   p.availableUnits-=quantity;
@@ -100,10 +100,10 @@ class BookingOperations {
  }
  @Transactional void webhook(String eventId,String order,String payment,String event){
   PaymentRecord p=payments.findByRazorpayOrderId(order).orElse(null);if(p==null)return;
-  if(eventId!=null&&eventId.equals(p.lastWebhookEventId))return;
+  if(eventId!=null&&events.existsById(eventId))return;
   if("payment.captured".equals(event)){p.captured(payment);p.booking.status=BookingStatus.CONFIRMED;}
   else if("payment.failed".equals(event)){p.failed(); /* A failed attempt does not release stock: the customer may retry this Razorpay order. */ }
-  p.lastWebhookEventId=eventId;
+  if(eventId!=null)events.save(new ProcessedWebhookEvent(eventId));
  }
 }
 @RestController @RequestMapping("/api/bookings")
@@ -135,4 +135,17 @@ class AdminProductsApi {
  @PostMapping TravelProduct create(@Valid @RequestBody ProductRequest r){TravelProduct p=new TravelProduct();p.name=r.name();p.description=r.description();p.type=r.type();p.supplierName=r.supplierName();p.unitPrice=r.unitPrice();p.currency=r.currency()==null?"INR":r.currency();p.availableUnits=r.availableUnits();return products.save(p);}
  @PatchMapping("/{id}/availability") TravelProduct stock(@PathVariable UUID id,@RequestParam @Min(0) int units){TravelProduct p=products.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));p.availableUnits=units;return products.save(p);}
  @PatchMapping("/{id}/active") TravelProduct active(@PathVariable UUID id,@RequestParam boolean active){TravelProduct p=products.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));p.active=active;return products.save(p);}
+}
+
+@RestController @RequestMapping("/api/admin/bookings") @PreAuthorize("hasRole('ADMIN')")
+class AdminBookingsApi {
+ private final BookingRepository bookings;AdminBookingsApi(BookingRepository b){bookings=b;}
+ @PatchMapping("/{reference}/partner-confirmation")
+ Map<String,String> partnerConfirmation(@PathVariable String reference,@RequestParam boolean confirmed){
+  Booking b=bookings.findByBookingReference(reference).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
+  if(b.status!=BookingStatus.CONFIRMED)throw new ResponseStatusException(HttpStatus.CONFLICT,"Only paid bookings can be sent for partner confirmation.");
+  if(b.product.type==ProductType.OWN_PACKAGE)throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"This booking is operated directly.");
+  b.fulfilmentStatus=confirmed?FulfilmentStatus.PARTNER_CONFIRMED:FulfilmentStatus.PARTNER_CONFIRMATION_REQUIRED;
+  bookings.save(b);return Map.of("bookingReference",reference,"fulfilmentStatus",b.fulfilmentStatus.name());
+ }
 }

@@ -26,15 +26,15 @@ Java 17 / Spring Boot API for first-party travel packages and partner-supplied h
 - `POST /api/bookings/verify-payment` — Bearer token; Razorpay Checkout response values.
 - `GET /api/bookings/mine` — Bearer token.
 - `POST /api/payments/razorpay/webhook` — configure this endpoint in Razorpay Dashboard.
-- `POST /api/admin/products` — ADMIN role only.
+- `POST /api/admin/products` — ADMIN role only.\n- `PATCH /api/admin/bookings/{reference}/partner-confirmation?confirmed=true` — ADMIN role only; records the supplier confirmation after the operator has actually received it.
 
-Never accept a payable amount from the browser. Do not fulfil from the browser callback alone. The checkout signature is verified server-side and payment webhooks are signature-checked. Configure the payment.captured and payment.failed webhook events in Razorpay Test Mode before testing.
+Never accept a payable amount from the browser. Do not fulfil from the browser callback alone. The checkout signature is verified server-side and the payment is fetched from Razorpay to confirm it is captured and belongs to the same order. Payment webhooks are signature-checked and deduplicated by event ID. Configure the payment.captured and payment.failed webhook events in Razorpay Test Mode before testing.
 
 ## Partner fulfilment boundary
-Partner inventory is represented independently from first-party packages. Partner reservations enter the `PARTNER_CONFIRMATION_REQUIRED` state. A supplier API, commercial agreement and credentials are required before an automated hotel/transport supplier confirmation can be honestly offered. Until then, an operator must confirm the reservation with the supplier. Never tell a customer that a partner booking is confirmed by the supplier merely because payment was captured.
+Partner inventory is represented independently from first-party packages. Inventory is reserved under a database row lock, and partner reservations enter the `PARTNER_CONFIRMATION_REQUIRED` state. Webhook event IDs are stored in a dedicated idempotency ledger. A supplier API, commercial agreement and credentials are required before an automated hotel/transport supplier confirmation can be honestly offered. Until then, an operator must confirm the reservation with the supplier. Never tell a customer that a partner booking is confirmed by the supplier merely because payment was captured.
 
 ## Before public launch
-Run the build and automated tests; add race-safe inventory reservation, webhook event ledger/idempotency, cancellation/refund workflows, email verification, password reset, audit trail, rate limiting/WAF, operational alerts, backups and restore drills. Use HTTPS, secret-manager storage, separate Test/Live Razorpay keys and a restricted production CORS origin. Grant the first ADMIN account through a controlled operations process; public registration always creates CUSTOMER.
+Run the build and automated tests; add cancellation/refund workflows, email verification, password reset, audit trail, rate limiting/WAF, operational alerts, backups and restore drills. Use HTTPS, secret-manager storage, separate Test/Live Razorpay keys and a restricted production CORS origin. Grant the first ADMIN account through a controlled operations process; public registration always creates CUSTOMER.
 
 This is a working integration foundation, not a declaration of production readiness. Do not enable Live Mode until test transactions, reconciliation, fulfilment, refunds and a security review pass.
 

@@ -22,3 +22,8 @@ CREATE TABLE payment_records (
  razorpay_payment_id VARCHAR(80) UNIQUE, amount NUMERIC(12,2) NOT NULL, currency VARCHAR(3) NOT NULL,
  status VARCHAR(24) NOT NULL, last_webhook_event_id VARCHAR(120), created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE processed_webhook_events (
+ event_id VARCHAR(120) PRIMARY KEY,
+ processed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
