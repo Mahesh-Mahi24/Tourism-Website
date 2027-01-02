@@ -9,7 +9,8 @@ import org.springframework.http.*;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.transaction.annotation.Transactional;\nimport org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
@@ -79,7 +80,8 @@ class BookingOperations {
   if(quantity<1||quantity>12||date==null||date.isBefore(LocalDate.now()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Select a valid future date and quantity (1–12).");
   AppUser user=users.findById(userId).orElseThrow(()->new ResponseStatusException(HttpStatus.UNAUTHORIZED));
   TravelProduct p=products.findLockedById(productId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Product not found."));
-  if(!p.active())throw new ResponseStatusException(HttpStatus.GONE,"This offer is no longer available.");\n  if(!"INR".equals(p.currency()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Only INR payments are currently enabled.");
+  if(!p.active())throw new ResponseStatusException(HttpStatus.GONE,"This offer is no longer available.");
+  if(!"INR".equals(p.currency()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Only INR payments are currently enabled.");
   if(p.available()<quantity)throw new ResponseStatusException(HttpStatus.CONFLICT,"Not enough availability.");
   p.availableUnits-=quantity;
   BigDecimal total=p.price().multiply(BigDecimal.valueOf(quantity));
@@ -96,7 +98,8 @@ class BookingOperations {
   PaymentRecord p=payments.findByRazorpayOrderId(order).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Payment order not found."));
   Booking b=p.booking;if(!b.customer.id().equals(userId))throw new ResponseStatusException(HttpStatus.FORBIDDEN);
   if(!gateway.checkoutValid(order,payment,signature))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Payment signature verification failed.");
-  if(!gateway.paymentCapturedForOrder(payment,order))throw new ResponseStatusException(HttpStatus.CONFLICT,"Payment is not captured yet. Your booking will update after payment confirmation.");\n  p.captured(payment);b.status=BookingStatus.CONFIRMED;
+  if(!gateway.paymentCapturedForOrder(payment,order))throw new ResponseStatusException(HttpStatus.CONFLICT,"Payment is not captured yet. Your booking will update after payment confirmation.");
+  p.captured(payment);b.status=BookingStatus.CONFIRMED;
  }
  @Transactional void webhook(String eventId,String order,String payment,String event){
   PaymentRecord p=payments.findByRazorpayOrderId(order).orElse(null);if(p==null)return;
