@@ -22,7 +22,7 @@ Java 17 / Spring Boot API for first-party travel packages and partner-supplied h
 - `POST /api/auth/register` — `{fullName,email,password}`; password minimum 12 characters.
 - `POST /api/auth/login` — `{email,password}`.
 - `GET /api/catalog/products`.
-- `POST /api/bookings/checkout` — Bearer token; `{productId,quantity,travelDate}`.
+- `POST /api/bookings/checkout` — Bearer token; `{productId,quantity,travelDate}`. Hotel products additionally require `endDate` and `guestCount`; cab products require `pickupLocation`, `dropoffLocation` and `serviceTime`.
 - `POST /api/bookings/verify-payment` — Bearer token; Razorpay Checkout response values.
 - `GET /api/bookings/mine` — Bearer token.
 - `POST /api/payments/razorpay/webhook` — configure this endpoint in Razorpay Dashboard.
