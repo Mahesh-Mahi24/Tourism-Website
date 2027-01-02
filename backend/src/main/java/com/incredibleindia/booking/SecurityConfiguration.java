@@ -25,7 +25,7 @@ import java.util.*;
 
 @Configuration @EnableMethodSecurity
 class SecurityConfiguration {
- @Bean PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder(12);}
+ @Bean JwtRequestFilter jwtRequestFilter(JwtTokenService jwt,UserRepository users){return new JwtRequestFilter(jwt,users);}\n @Bean PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder(12);}
  @Bean SecretKey jwtKey(@Value("${app.jwt.secret}") String secret){
   if(secret==null||secret.getBytes(StandardCharsets.UTF_8).length<32)throw new IllegalStateException("JWT_SECRET must be at least 32 characters.");
   return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));

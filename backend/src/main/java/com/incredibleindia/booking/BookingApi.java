@@ -9,7 +9,7 @@ import org.springframework.http.*;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Transactional;\nimport org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
@@ -98,7 +98,7 @@ class BookingOperations {
   PaymentRecord p=payments.findByRazorpayOrderId(order).orElse(null);if(p==null)return;
   if(eventId!=null&&eventId.equals(p.lastWebhookEventId))return;
   if("payment.captured".equals(event)){p.captured(payment);p.booking.status=BookingStatus.CONFIRMED;}
-  else if("payment.failed".equals(event)){p.failed();p.booking.status=BookingStatus.PAYMENT_FAILED;p.booking.product.availableUnits+=p.booking.quantity;}
+  else if("payment.failed".equals(event)){p.failed(); /* A failed attempt does not release stock: the customer may retry this Razorpay order. */ }
   p.lastWebhookEventId=eventId;
  }
 }
