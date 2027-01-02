@@ -1,12 +1,16 @@
-name: Backend CI
+name: Backend and storefront CI
 on:
   push:
     paths:
-      - "backend/**"\n      - "JavaScript/**"\n      - "Html files/**"
+      - "backend/**"
+      - "JavaScript/**"
+      - "Html files/**"
       - ".github/workflows/backend-ci.yml"
   pull_request:
     paths:
       - "backend/**"
+      - "JavaScript/**"
+      - "Html files/**"
       - ".github/workflows/backend-ci.yml"
 jobs:
   verify:
@@ -18,5 +22,17 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check storefront JavaScript syntax
+        run: |
+          node --check "JavaScript/api-client.js"
+          node --check "JavaScript/booking-storefront.js"
+          node --check "JavaScript/my-bookings.js"
+          node --check "JavaScript/admin.js"
+          node --check "JavaScript/finalyear.js"
+          node --check "JavaScript/finalyear-destinations.js"
+          node --check "JavaScript/finalyear-sign in-page.js"
       - name: Compile and package API
         run: mvn -B -f backend/pom.xml -DskipTests package
