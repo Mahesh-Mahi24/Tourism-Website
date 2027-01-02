@@ -158,7 +158,8 @@ class AdminBookingsApi {
  @GetMapping @Transactional(readOnly=true) List<Map<String,Object>> all(){
   return bookings.findAll().stream().map(b->Map.<String,Object>ofEntries(Map.entry("bookingReference",b.bookingReference),Map.entry("customerName",b.customer.fullName),Map.entry("customerEmail",b.customer.email),Map.entry("productName",b.product.name),Map.entry("productType",b.product.type.name()),Map.entry("travelDate",b.travelDate),Map.entry("quantity",b.quantity),Map.entry("totalAmount",b.totalAmount),Map.entry("currency",b.currency),Map.entry("status",b.status.name()),Map.entry("fulfilmentStatus",b.fulfilmentStatus.name()))).toList();
  }
- @Transactional\n @PatchMapping("/{reference}/partner-confirmation")
+ @Transactional
+ @PatchMapping("/{reference}/partner-confirmation")
  Map<String,String> partnerConfirmation(@PathVariable String reference,@RequestParam boolean confirmed){
   Booking b=bookings.findByBookingReference(reference).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
   if(b.status!=BookingStatus.CONFIRMED)throw new ResponseStatusException(HttpStatus.CONFLICT,"Only paid bookings can be sent for partner confirmation.");
