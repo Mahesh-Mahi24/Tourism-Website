@@ -66,7 +66,8 @@ class RazorpayGateway {
    && payment.path("amount").asLong(-1)==minorUnits(expectedAmount);
  }
  boolean webhookValid(String raw,String signature){return !webhookSecret.isBlank()&&safeEquals(hmac(webhookSecret,raw),signature);}
- long minorUnits(BigDecimal amount){return amount.movePointRight(2).longValueExact();}\n String keyId(){return keyId;}
+ long minorUnits(BigDecimal amount){return amount.movePointRight(2).longValueExact();}
+ String keyId(){return keyId;}
  private String hmac(String secret,String body){
   try{Mac m=Mac.getInstance("HmacSHA256");m.init(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8),"HmacSHA256"));return HexFormat.of().formatHex(m.doFinal(body.getBytes(StandardCharsets.UTF_8)));}
   catch(Exception e){throw new IllegalStateException("Payment signature verification unavailable.",e);}
@@ -124,7 +125,8 @@ class BookingApi {
  record CheckoutRequest(@NotNull UUID productId,@Min(1) @Max(12) int quantity,@NotNull LocalDate travelDate){}
  record VerifyRequest(@NotBlank String razorpayOrderId,@NotBlank String razorpayPaymentId,@NotBlank String razorpaySignature){}
  @PostMapping("/checkout") BookingOperations.Checkout checkout(@AuthenticationPrincipal String id,@Valid @RequestBody CheckoutRequest r){return ops.checkout(UUID.fromString(id),r.productId(),r.quantity(),r.travelDate());}
- @PostMapping("/{reference}/retry-payment") BookingOperations.Checkout retry(@AuthenticationPrincipal String id,@PathVariable String reference){return ops.retry(UUID.fromString(id),reference);}\n @PostMapping("/verify-payment") void verify(@AuthenticationPrincipal String id,@Valid @RequestBody VerifyRequest r){ops.verify(UUID.fromString(id),r.razorpayOrderId(),r.razorpayPaymentId(),r.razorpaySignature());}
+ @PostMapping("/{reference}/retry-payment") BookingOperations.Checkout retry(@AuthenticationPrincipal String id,@PathVariable String reference){return ops.retry(UUID.fromString(id),reference);}
+ @PostMapping("/verify-payment") void verify(@AuthenticationPrincipal String id,@Valid @RequestBody VerifyRequest r){ops.verify(UUID.fromString(id),r.razorpayOrderId(),r.razorpayPaymentId(),r.razorpaySignature());}
  @GetMapping("/mine") List<Map<String,Object>> mine(@AuthenticationPrincipal String id){return ops.mine(UUID.fromString(id));}
 }
 @RestController @RequestMapping("/api/payments/razorpay")
