@@ -85,7 +85,8 @@ class BookingOperations {
   TravelProduct p=products.findLockedById(productId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Product not found."));
   if(!p.active())throw new ResponseStatusException(HttpStatus.GONE,"This offer is no longer available.");
   if(!"INR".equals(p.currency()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Only INR payments are currently enabled.");
-  if((p.type()==ProductType.PARTNER_HOTEL||p.type()==ProductType.PARTNER_CAB)&&(contactPhone==null||!contactPhone.matches("[+]?[0-9]{10,15}")) )throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Enter a valid contact phone number for partner bookings.");\n  if(p.type()==ProductType.PARTNER_HOTEL&&(endDate==null||!endDate.isAfter(date)||guestCount==null||guestCount<1))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Hotels require a check-out date after check-in and at least one guest.");
+  if((p.type()==ProductType.PARTNER_HOTEL||p.type()==ProductType.PARTNER_CAB)&&(contactPhone==null||!contactPhone.matches("[+]?[0-9]{10,15}")) )throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Enter a valid contact phone number for partner bookings.");
+  if(p.type()==ProductType.PARTNER_HOTEL&&(endDate==null||!endDate.isAfter(date)||guestCount==null||guestCount<1))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Hotels require a check-out date after check-in and at least one guest.");
   if(p.type()==ProductType.PARTNER_CAB&&(pickupLocation==null||pickupLocation.isBlank()||dropoffLocation==null||dropoffLocation.isBlank()||serviceTime==null))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Cab bookings require pickup, drop-off and pickup time.");
   if(p.available()<quantity)throw new ResponseStatusException(HttpStatus.CONFLICT,"Not enough availability.");
   p.availableUnits-=quantity;

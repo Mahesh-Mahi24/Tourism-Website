@@ -13,7 +13,8 @@ public class Booking {
  @Column(length=240) String pickupLocation;
  @Column(length=240) String dropoffLocation;
  LocalTime serviceTime;
- @Column(length=500) String customerNotes;\n @Column(length=24) String contactPhone;
+ @Column(length=500) String customerNotes;
+ @Column(length=24) String contactPhone;
  @Column(nullable=false,precision=12,scale=2) BigDecimal totalAmount;
  @Column(nullable=false,length=3) String currency;
  @Enumerated(EnumType.STRING) @Column(nullable=false,length=24) BookingStatus status=BookingStatus.PENDING_PAYMENT;
