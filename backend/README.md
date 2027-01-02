@@ -1,0 +1,39 @@
+# Incredible India — real booking API
+
+Java 17 / Spring Boot API for first-party travel packages and partner-supplied hotels, cabs and experiences.
+
+## Implemented in this first backend slice
+- Customer registration and login with BCrypt password hashing and short-lived signed JWTs.
+- Public catalogue for own packages and partner inventory.
+- Authenticated checkout: server-side price calculation, inventory reservation, booking creation and server-created Razorpay Order.
+- Server-side Razorpay checkout signature verification.
+- Signed webhook processing for captured/failed payment events.
+- Customer booking history and ADMIN-only product and inventory management.
+- PostgreSQL schema migration; Hibernate auto-DDL is disabled.
+
+## Run locally
+1. Install Java 17+, Maven 3.9+ and Docker.
+2. From this directory run `docker compose up -d`.
+3. Copy `.env.example` to `.env`; set a unique JWT secret and Razorpay Test Mode credentials.
+4. Export those variables into your shell or IDE run configuration.
+5. Run `mvn spring-boot:run`. Health endpoint: `GET http://localhost:8080/actuator/health`.
+
+## API
+- `POST /api/auth/register` — `{fullName,email,password}`; password minimum 12 characters.
+- `POST /api/auth/login` — `{email,password}`.
+- `GET /api/catalog/products`.
+- `POST /api/bookings/checkout` — Bearer token; `{productId,quantity,travelDate}`.
+- `POST /api/bookings/verify-payment` — Bearer token; Razorpay Checkout response values.
+- `GET /api/bookings/mine` — Bearer token.
+- `POST /api/payments/razorpay/webhook` — configure this endpoint in Razorpay Dashboard.
+- `POST /api/admin/products` — ADMIN role only.
+
+Never accept a payable amount from the browser. Do not fulfil from the browser callback alone. The checkout signature is verified server-side and payment webhooks are signature-checked. Configure the payment.captured and payment.failed webhook events in Razorpay Test Mode before testing.
+
+## Partner fulfilment boundary
+Partner inventory is represented independently from first-party packages. Partner reservations enter the `PARTNER_CONFIRMATION_REQUIRED` state. A supplier API, commercial agreement and credentials are required before an automated hotel/transport supplier confirmation can be honestly offered. Until then, an operator must confirm the reservation with the supplier. Never tell a customer that a partner booking is confirmed by the supplier merely because payment was captured.
+
+## Before public launch
+Run the build and automated tests; add race-safe inventory reservation, webhook event ledger/idempotency, cancellation/refund workflows, email verification, password reset, audit trail, rate limiting/WAF, operational alerts, backups and restore drills. Use HTTPS, secret-manager storage, separate Test/Live Razorpay keys and a restricted production CORS origin. Grant the first ADMIN account through a controlled operations process; public registration always creates CUSTOMER.
+
+This is a working integration foundation, not a declaration of production readiness. Do not enable Live Mode until test transactions, reconciliation, fulfilment, refunds and a security review pass.
