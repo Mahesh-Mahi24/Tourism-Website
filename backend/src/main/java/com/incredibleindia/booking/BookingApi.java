@@ -64,7 +64,7 @@ class RazorpayGateway {
   return payment!=null && "captured".equals(payment.path("status").asText()) && orderId.equals(payment.path("order_id").asText());
  }
  boolean webhookValid(String raw,String signature){return !webhookSecret.isBlank()&&safeEquals(hmac(webhookSecret,raw),signature);}
- String keyId(){return keyId;}
+ long minorUnits(BigDecimal amount){return amount.movePointRight(2).longValueExact();}\n String keyId(){return keyId;}
  private String hmac(String secret,String body){
   try{Mac m=Mac.getInstance("HmacSHA256");m.init(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8),"HmacSHA256"));return HexFormat.of().formatHex(m.doFinal(body.getBytes(StandardCharsets.UTF_8)));}
   catch(Exception e){throw new IllegalStateException("Payment signature verification unavailable.",e);}
@@ -91,6 +91,13 @@ class BookingOperations {
   payments.save(new PaymentRecord(b,order.id(),total,p.currency()));
   return new Checkout(b.id,ref,order.id(),gateway.keyId(),order.amount(),order.currency(),p.name());
  }
+ @Transactional(readOnly=true) Checkout retry(UUID userId,String reference){
+  Booking b=bookings.findByBookingReference(reference).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
+  if(!b.customer.id().equals(userId))throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+  if(b.status!=BookingStatus.PENDING_PAYMENT)throw new ResponseStatusException(HttpStatus.CONFLICT,"This booking is not awaiting payment.");
+  PaymentRecord p=payments.findByBookingId(b.id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
+  return new Checkout(b.id,b.bookingReference,p.razorpayOrderId,gateway.keyId(),gateway.minorUnits(p.amount),p.currency,b.product.name);
+ }
  @Transactional(readOnly=true) List<Map<String,Object>> mine(UUID userId){
   return bookings.findAllByCustomerIdOrderByCreatedAtDesc(userId).stream().map(b->Map.<String,Object>of("bookingReference",b.bookingReference,"productName",b.product.name(),"productType",b.product.type.name(),"quantity",b.quantity,"travelDate",b.travelDate,"totalAmount",b.totalAmount,"currency",b.currency,"status",b.status,"fulfilmentStatus",b.fulfilmentStatus)).toList();
  }
@@ -115,7 +122,7 @@ class BookingApi {
  record CheckoutRequest(@NotNull UUID productId,@Min(1) @Max(12) int quantity,@NotNull LocalDate travelDate){}
  record VerifyRequest(@NotBlank String razorpayOrderId,@NotBlank String razorpayPaymentId,@NotBlank String razorpaySignature){}
  @PostMapping("/checkout") BookingOperations.Checkout checkout(@AuthenticationPrincipal String id,@Valid @RequestBody CheckoutRequest r){return ops.checkout(UUID.fromString(id),r.productId(),r.quantity(),r.travelDate());}
- @PostMapping("/verify-payment") void verify(@AuthenticationPrincipal String id,@Valid @RequestBody VerifyRequest r){ops.verify(UUID.fromString(id),r.razorpayOrderId(),r.razorpayPaymentId(),r.razorpaySignature());}
+ @PostMapping("/{reference}/retry-payment") BookingOperations.Checkout retry(@AuthenticationPrincipal String id,@PathVariable String reference){return ops.retry(UUID.fromString(id),reference);}\n @PostMapping("/verify-payment") void verify(@AuthenticationPrincipal String id,@Valid @RequestBody VerifyRequest r){ops.verify(UUID.fromString(id),r.razorpayOrderId(),r.razorpayPaymentId(),r.razorpaySignature());}
  @GetMapping("/mine") List<Map<String,Object>> mine(@AuthenticationPrincipal String id){return ops.mine(UUID.fromString(id));}
 }
 @RestController @RequestMapping("/api/payments/razorpay")

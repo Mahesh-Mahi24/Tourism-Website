@@ -14,7 +14,13 @@
    title.textContent=b.productName;meta.textContent=b.travelDate+" · "+b.quantity+" item(s) · "+fmt(b.totalAmount,b.currency);
    ref.textContent="Booking reference: "+b.bookingReference+" · Fulfilment: "+b.fulfilmentStatus;
    info.append(title,meta,ref);const status=document.createElement("span");status.className="booking-row__status";status.textContent=b.status;
-   card.append(info,status);root.append(card);
+   card.append(info,status);
+   if(b.status==="PENDING_PAYMENT"){
+    const retry=document.createElement("button");retry.type="button";retry.className="live-offer__book";retry.textContent="Retry secure payment";
+    retry.addEventListener("click",async()=>{retry.disabled=true;try{await window.TravelAPI.retryPayment(b.bookingReference);}catch(e){window.alert(e.message);retry.disabled=false;}});
+    card.append(retry);
+   }
+   root.append(card);
   });
  }).catch(()=>{root.replaceChildren();const p=document.createElement("p");p.className="booking-empty";p.textContent="Could not load your bookings. Please sign in again.";root.append(p);});
 })();
