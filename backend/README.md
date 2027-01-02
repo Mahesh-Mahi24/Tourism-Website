@@ -37,3 +37,12 @@ Partner inventory is represented independently from first-party packages. Partne
 Run the build and automated tests; add race-safe inventory reservation, webhook event ledger/idempotency, cancellation/refund workflows, email verification, password reset, audit trail, rate limiting/WAF, operational alerts, backups and restore drills. Use HTTPS, secret-manager storage, separate Test/Live Razorpay keys and a restricted production CORS origin. Grant the first ADMIN account through a controlled operations process; public registration always creates CUSTOMER.
 
 This is a working integration foundation, not a declaration of production readiness. Do not enable Live Mode until test transactions, reconciliation, fulfilment, refunds and a security review pass.
+
+
+## Local storefront integration
+The sign-in/sign-up page now submits to the API. The short-lived bearer token is held in sessionStorage for this first multi-page integration; keep the frontend free of third-party scripts and deploy a strict Content Security Policy. Set window.TRAVEL_API_BASE before api-client.js in the HTML for the deployed API origin. Checkout/catalog methods are exposed as window.TravelAPI; the legacy destination modal still needs to be connected to product IDs and the checkout widget before customer-facing sales are enabled.
+
+## First administrator
+Public registration always creates a CUSTOMER. After creating your own verified operator account in a controlled environment, promote that account using a restricted database operation:
+`UPDATE app_users SET role = 'ADMIN' WHERE email = 'your-verified-admin-email@example.com';`
+Do not expose this operation through a public endpoint.

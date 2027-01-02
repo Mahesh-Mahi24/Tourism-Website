@@ -23,17 +23,17 @@
     <div class="container">
       <div class="forms-container">
         <div class="signin-signup">
-          <form action="" class="sign-in-form">
+          <form action="" class="sign-in-form" novalidate>
             <h2 class="title">Sign In</h2>
             <div class="input-field">
               <i class="fas fa-user"></i>
-              <input type="text" placeholder="Username" aria-label="Username" autocomplete="username" />
+              <input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required />
             </div>
             <div class="input-field">
               <i class="fas fa-lock"></i>
-              <input type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" />
+              <input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required />
             </div>
-            <a class="btn solid" href="finalyear-destinations.html">Login</a>
+            <button class="btn solid" type="submit">Sign In</button><p class="auth-feedback" data-auth-feedback role="status" aria-live="polite"></p>
 
             <p class="social-text">Or Sign in with social platforms</p>
             <div class="social-media">
@@ -53,21 +53,21 @@
           </form>
 
 
-          <form action="" class="sign-up-form">
+          <form action="" class="sign-up-form" novalidate>
             <h2 class="title">Sign Up</h2>
             <div class="input-field">
               <i class="fas fa-user"></i>
-              <input type="text" placeholder="Username" aria-label="Create a username" autocomplete="username" />
+              <input type="text" name="fullName" placeholder="Full name" aria-label="Full name" autocomplete="name" required maxlength="120" />
             </div>
             <div class="input-field">
               <i class="fas fa-envelope"></i>
-              <input type="email" placeholder="Email" aria-label="Email address" autocomplete="email" />
+              <input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required />
             </div>
             <div class="input-field">
               <i class="fas fa-lock"></i>
-              <input type="password" placeholder="Create a password" aria-label="Create a password" autocomplete="new-password" />
+              <input type="password" name="password" placeholder="Create a password (12+ characters)" aria-label="Create a password" autocomplete="new-password" minlength="12" maxlength="72" required />
             </div>
-            <input type="submit" value="Sign Up" class="btn solid" />
+            <button type="submit" class="btn solid">Create account</button><p class="auth-feedback" data-auth-feedback role="status" aria-live="polite"></p>
 
             <p class="social-text">Or Sign up with social platforms</p>
             <div class="social-media">
@@ -109,6 +109,6 @@
       </div>
     </div>
 
-    <script src="../JavaScript/finalyear-sign%20in-page.js"></script>
+    <script src="../JavaScript/finalyear-sign%20in-page.js"></script>\n    <script src="../JavaScript/api-client.js"></script>
   </body>
 </html>
