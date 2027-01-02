@@ -15,6 +15,29 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: incredible_india
+          POSTGRES_USER: travel
+          POSTGRES_PASSWORD: travel
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U travel -d incredible_india"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 15
+    env:
+      DATABASE_URL: jdbc:postgresql://localhost:5432/incredible_india
+      DATABASE_USERNAME: travel
+      DATABASE_PASSWORD: travel
+      JWT_SECRET: ci-test-secret-key-must-be-at-least-32-characters-long
+      RAZORPAY_KEY_ID: ""
+      RAZORPAY_KEY_SECRET: ""
+      RAZORPAY_WEBHOOK_SECRET: ""
+      FRONTEND_ORIGIN: http://localhost:5500
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -34,5 +57,5 @@ jobs:
           node --check "JavaScript/finalyear.js"
           node --check "JavaScript/finalyear-destinations.js"
           node --check "JavaScript/finalyear-sign in-page.js"
-      - name: Compile and package API
-        run: mvn -B -f backend/pom.xml -DskipTests package
+      - name: Run backend tests and package API
+        run: mvn -B -f backend/pom.xml verify
