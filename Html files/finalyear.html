@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Incredible India</title>
+    <title>Incredible India | Discover the Extraordinary</title>
+    <meta name="description" content="Discover India through unforgettable destinations, local stays, dining and travel experiences.">
+    <meta name="theme-color" content="#172c3d">
     <link rel="stylesheet" href="../CSS%20files/finalyear.css">
+    <link rel="stylesheet" href="../CSS%20files/premium-redesign.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 </head>
 <body>
@@ -17,7 +20,7 @@
             <a href="#" class="nav-link animate__animated animate__fadeIn">About</a>
         </nav>
         <div class="search-bar animate__animated animate__fadeIn">
-            <input type="text" placeholder="Search destinations" >
+            <input type="search" placeholder="Search destinations" aria-label="Search destinations">
             <button>Search</button>
         </div>
     </header>
@@ -27,10 +30,10 @@
         <div class="destinations" id="destinationsContainer"></div>
         <button class="show-more-btn animate__animated animate__fadeInUp" id="showMoreBtn">Show More</button>
 
-        <h2 class="animate__animated animate__fadeInDown">What Our Customers Say</h2>
+        <h2 id="reviews" class="animate__animated animate__fadeInDown">Stories from our travellers</h2>
         <div class="reviews" id="reviewsContainer"></div>
 
-        <h2 class="animate__animated animate__fadeInDown">Gallery</h2>
+        <h2 id="gallery" class="animate__animated animate__fadeInDown">A glimpse of India</h2>
         <div class="gallery" id="galleryContainer"></div>
     </main>
 
@@ -68,32 +71,7 @@
         </div>
     </div>
 
-    <!-- Main Booking Modal -->
-    <div id="bookingModal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <h2 id="modalTitle"></h2>
-            <img id="modalImage" src="" alt="Destination" class="modal-image">
-            <p id="modalHistory"></p>
-            <div class="tab-buttons">
-                <button class="tab-button active" data-tab="hotels">Hotels</button>
-                <button class="tab-button" data-tab="restaurants">Restaurants</button>
-                <button class="tab-button" data-tab="cabs">Cabs</button>
-            </div>
-            <div id="hotelsTab" class="tab-content active">
-                <h3>Nearby Hotels</h3>
-                <div class="options-list" id="hotelsList"></div>
-            </div>
-            <div id="restaurantsTab" class="tab-content">
-                <h3>Popular Restaurants</h3>
-                <div class="options-list" id="restaurantsList"></div>
-            </div>
-            <div id="cabsTab" class="tab-content">
-                <h3>Available Cabs</h3>
-                <div class="options-list" id="cabsList"></div>
-            </div>
-        </div>
-    </div>
+    
 
     
     <!-- Hotel Booking Modal -->
@@ -174,20 +152,20 @@
           <h2>Payment for Table Reservation</h2>
           <form id="restaurantPaymentForm">
             <div class="form-group">
-              <label for="cardNumber">Card Number:</label>
-              <input type="text" id="cardNumber" required>
+              <label for="restaurantCardNumber">Card Number:</label>
+              <input type="text" id="restaurantCardNumber" required>
             </div>
             <div class="form-group">
-              <label for="cardName">Name on Card:</label>
-              <input type="text" id="cardName" required>
+              <label for="restaurantCardName">Name on Card:</label>
+              <input type="text" id="restaurantCardName" required>
             </div>
             <div class="form-group">
-              <label for="expiryDate">Expiry Date:</label>
-              <input type="text" id="expiryDate" placeholder="MM/YY" required>
+              <label for="restaurantExpiryDate">Expiry Date:</label>
+              <input type="text" id="restaurantExpiryDate" placeholder="MM/YY" required>
             </div>
             <div class="form-group">
-              <label for="cvv">CVV:</label>
-              <input type="text" id="cvv" required>
+              <label for="restaurantCvv">CVV:</label>
+              <input type="text" id="restaurantCvv" required>
             </div>
             <button type="submit" class="pay-btn">Confirm Payment</button>
           </form>
