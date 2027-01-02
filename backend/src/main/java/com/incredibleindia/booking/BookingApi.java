@@ -59,9 +59,11 @@ class RazorpayGateway {
   return new Order(n.path("id").asText(),n.path("amount").asLong(),n.path("currency").asText());
  }
  boolean checkoutValid(String order,String payment,String signature){return safeEquals(hmac(keySecret,order+"|"+payment),signature);}
- boolean paymentCapturedForOrder(String paymentId,String orderId){
+ boolean paymentCapturedForOrder(String paymentId,String orderId,BigDecimal expectedAmount){
   JsonNode payment=http.get().uri("/payments/{id}",paymentId).retrieve().body(JsonNode.class);
-  return payment!=null && "captured".equals(payment.path("status").asText()) && orderId.equals(payment.path("order_id").asText());
+  return payment!=null && "captured".equals(payment.path("status").asText())
+   && orderId.equals(payment.path("order_id").asText())
+   && payment.path("amount").asLong(-1)==minorUnits(expectedAmount);
  }
  boolean webhookValid(String raw,String signature){return !webhookSecret.isBlank()&&safeEquals(hmac(webhookSecret,raw),signature);}
  long minorUnits(BigDecimal amount){return amount.movePointRight(2).longValueExact();}\n String keyId(){return keyId;}
