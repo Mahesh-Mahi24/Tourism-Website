@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore more than 500 curated destinations across every Indian state and union territory.">
+<meta name="theme-color" content="#081a25"><title>Explore India | Incredible India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS%20files/india-atlas.css">
+</head>
+<body>
+<header class="atlas-nav"><a class="brand" href="finalyear.html">INCREDIBLE <b>INDIA</b></a><nav><a href="finalyear.html">Home</a><a href="#discover">Destinations</a><a href="#data-notes">Travel data</a></nav><a class="nav-cta" href="#discover">Explore the atlas ↗</a></header>
+<section class="atlas-hero"><div class="hero-copy"><span class="eyebrow">THE COMPLETE INDIA COLLECTION</span><h1>One country.<br><i>Endless stories.</i></h1><p>Explore handpicked places across all 28 states and 8 union territories. Find your next journey, then dive into its story.</p><a href="#discover" class="primary">Explore 36 regions <span>↓</span></a><div class="hero-stats"><div><strong id="place-count">540+</strong><small>curated places</small></div><div><strong>36</strong><small>states & territories</small></div><div><strong>1</strong><small>country to discover</small></div></div></div><div class="hero-glass"><span class="glass-label">TRAVEL NOTES · INDIA</span><strong>From the Himalayas to the Indian Ocean.</strong><p>Heritage · Nature · Culture · Coastlines</p></div></section>
+<main id="discover">
+<section class="toolbar"><div><span class="eyebrow">THE DESTINATION ATLAS</span><h2>Find your place</h2><p>Choose a state or search for a landmark, city or experience.</p></div><div class="filters"><input id="atlas-search" type="search" placeholder="Search places or regions…" aria-label="Search places"><select id="region-filter" aria-label="Filter by state"><option value="">All states & territories</option></select></div></section>
+<div class="region-chips" id="region-chips" aria-label="Quick state filters"></div>
+<section id="atlas-grid" class="atlas-grid" aria-live="polite"></section>
+<div class="data-note" id="data-notes"><span>DATA TRANSPARENCY</span><p><b>Hotels:</b> the Kaggle Goibibo hotel dataset is historical reference data, not live rates or availability. <b>Cabs:</b> fare/surge datasets provide indicative estimates only, not verified operators or bookable vehicles. Live bookings require connected supplier APIs and confirmation.</p></div>
+</main>
+<div class="detail-backdrop" id="detail-backdrop" hidden><article class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="close-detail" id="close-detail" aria-label="Close">×</button><div class="detail-cover" id="detail-cover"><span>INCREDIBLE INDIA</span></div><div class="detail-content"><span class="eyebrow" id="detail-region"></span><h2 id="detail-title"></h2><p id="detail-description"></p><div class="detail-actions"><a id="video-link" target="_blank" rel="noopener">Find destination video ↗</a><a id="photo-link" target="_blank" rel="noopener">Explore photo sources ↗</a></div><div class="detail-columns"><section><h3>Nearby stays</h3><div id="hotel-results" class="data-results"><p>Hotel reference data will appear here when the licensed Kaggle CSV is added.</p></div></section><section><h3>Local cab estimates</h3><div id="cab-results" class="data-results"><p>Indicative fare data will appear here when a compatible Kaggle CSV is added. This is not a live booking service.</p></div></section></div></div></article></div>
+<footer><span>INCREDIBLE INDIA</span><span>Explore responsibly · Verify local conditions before travel</span><a href="finalyear.html">Back to home ↑</a></footer>
+<script src="../JavaScript/india-atlas-data.js"></script><script src="../JavaScript/india-atlas.js"></script>
+</body></html>
