@@ -134,3 +134,18 @@ body:has(.container) .panel p { color: rgba(255,255,255,.85); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.footer-brand { margin: 0 0 8px; color: #fff; font: 600 1.8rem var(--travel-display); }
+footer p { margin: 7px 0; }
+footer a { display: inline-block; margin-top: 10px; text-decoration: none; }
+footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.auth-home-link { position: absolute; z-index: 10; top: 22px; left: clamp(18px, 4vw, 48px); color: var(--travel-ink); font-size: .9rem; font-weight: 700; text-decoration: none; }
+.auth-home-link:hover { color: var(--travel-accent-dark); }
+body:has(.container) .forms-container { position: relative; display: flex; align-items: center; justify-content: center; }
+body:has(.container) .signin-signup { left: 75%; }
+@media (max-width: 870px) {
+  .auth-home-link { top: 12px; left: 16px; }
+}
+@media (max-width: 600px) {
+  .auth-home-link { position: relative; top: auto; left: auto; display: inline-block; margin: 14px 18px 0; }
+}
