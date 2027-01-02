@@ -4,6 +4,8 @@ on:
     paths:
       - "backend/**"
       - "JavaScript/**"
+      - "CSS files/**"
+      - "scripts/**"
       - "Html files/**"
       - ".github/workflows/backend-ci.yml"
   pull_request:
@@ -57,5 +59,8 @@ jobs:
           node --check "JavaScript/finalyear.js"
           node --check "JavaScript/finalyear-destinations.js"
           node --check "JavaScript/finalyear-sign in-page.js"
+          node --check "JavaScript/india-atlas.js"
+          node --check "JavaScript/india-atlas-data.js"
+          node scripts/validate-india-atlas.js
       - name: Run backend tests and package API
         run: mvn -B -f backend/pom.xml verify
