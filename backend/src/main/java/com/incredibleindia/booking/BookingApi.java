@@ -105,7 +105,7 @@ class BookingOperations {
   PaymentRecord p=payments.findByRazorpayOrderId(order).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Payment order not found."));
   Booking b=p.booking;if(!b.customer.id().equals(userId))throw new ResponseStatusException(HttpStatus.FORBIDDEN);
   if(!gateway.checkoutValid(order,payment,signature))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Payment signature verification failed.");
-  if(!gateway.paymentCapturedForOrder(payment,order))throw new ResponseStatusException(HttpStatus.CONFLICT,"Payment is not captured yet. Your booking will update after payment confirmation.");
+  if(!gateway.paymentCapturedForOrder(payment,order,p.amount))throw new ResponseStatusException(HttpStatus.CONFLICT,"Payment is not captured yet. Your booking will update after payment confirmation.");
   p.captured(payment);b.status=BookingStatus.CONFIRMED;
  }
  @Transactional void webhook(String eventId,String order,String payment,String event){
@@ -141,7 +141,7 @@ class RazorpayWebhookApi {
 @RestController @RequestMapping("/api/admin/products") @PreAuthorize("hasRole('ADMIN')")
 class AdminProductsApi {
  private final ProductRepository products;AdminProductsApi(ProductRepository p){products=p;}
- record ProductRequest(@NotBlank @Size(max=180) String name,@NotBlank @Size(max=4000) String description,@NotNull ProductType type,@Size(max=180) String supplierName,@NotNull @DecimalMin("1.00") BigDecimal unitPrice,@Pattern(regexp="[A-Z]{3}") String currency,@Min(0) int availableUnits){}
+ record ProductRequest(@NotBlank @Size(max=180) String name,@NotBlank @Size(max=4000) String description,@NotNull ProductType type,@Size(max=180) String supplierName,@NotNull @DecimalMin("1.00") BigDecimal unitPrice,@Pattern(regexp="INR") String currency,@Min(0) int availableUnits){}
  @PostMapping TravelProduct create(@Valid @RequestBody ProductRequest r){TravelProduct p=new TravelProduct();p.name=r.name();p.description=r.description();p.type=r.type();p.supplierName=r.supplierName();p.unitPrice=r.unitPrice();p.currency=r.currency()==null?"INR":r.currency();p.availableUnits=r.availableUnits();return products.save(p);}
  @PatchMapping("/{id}/availability") TravelProduct stock(@PathVariable UUID id,@RequestParam @Min(0) int units){TravelProduct p=products.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));p.availableUnits=units;return products.save(p);}
  @PatchMapping("/{id}/active") TravelProduct active(@PathVariable UUID id,@RequestParam boolean active){TravelProduct p=products.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));p.active=active;return products.save(p);}

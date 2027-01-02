@@ -36,8 +36,8 @@ class SecurityConfiguration {
    .authorizeHttpRequests(a->a.requestMatchers("/api/auth/**","/api/catalog/**","/api/payments/razorpay/webhook","/actuator/health/**").permitAll().requestMatchers(HttpMethod.OPTIONS,"/**").permitAll().anyRequest().authenticated())
    .addFilterBefore(new JwtRequestFilter(jwt,users),UsernamePasswordAuthenticationFilter.class).build();
  }
- @Bean CorsConfigurationSource cors(@Value("${app.frontend-origin}") String origin){
-  CorsConfiguration c=new CorsConfiguration();c.setAllowedOrigins(List.of(origin));c.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));c.setAllowedHeaders(List.of("Authorization","Content-Type","X-Request-Id"));c.setAllowCredentials(false);
+ @Bean CorsConfigurationSource cors(@Value("${app.frontend-origin}") String origins){
+  CorsConfiguration c=new CorsConfiguration();c.setAllowedOrigins(Arrays.stream(origins.split(",")).map(String::trim).filter(v->!v.isEmpty()).toList());c.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));c.setAllowedHeaders(List.of("Authorization","Content-Type","X-Request-Id"));c.setAllowCredentials(false);
   UrlBasedCorsConfigurationSource s=new UrlBasedCorsConfigurationSource();s.registerCorsConfiguration("/api/**",c);return s;
  }
 }
