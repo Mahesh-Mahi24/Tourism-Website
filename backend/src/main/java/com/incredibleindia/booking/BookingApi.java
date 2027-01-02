@@ -156,7 +156,7 @@ class AdminProductsApi {
 class AdminBookingsApi {
  private final BookingRepository bookings;AdminBookingsApi(BookingRepository b){bookings=b;}
  @GetMapping @Transactional(readOnly=true) List<Map<String,Object>> all(){
-  return bookings.findAll().stream().map(b->Map.<String,Object>of("bookingReference",b.bookingReference,"customerName",b.customer.fullName,"customerEmail",b.customer.email,"productName",b.product.name,"productType",b.product.type.name(),"travelDate",b.travelDate,"quantity",b.quantity,"totalAmount",b.totalAmount,"currency",b.currency,"status",b.status.name(),"fulfilmentStatus",b.fulfilmentStatus.name())).toList();
+  return bookings.findAll().stream().map(b->Map.<String,Object>ofEntries(Map.entry("bookingReference",b.bookingReference),Map.entry("customerName",b.customer.fullName),Map.entry("customerEmail",b.customer.email),Map.entry("productName",b.product.name),Map.entry("productType",b.product.type.name()),Map.entry("travelDate",b.travelDate),Map.entry("quantity",b.quantity),Map.entry("totalAmount",b.totalAmount),Map.entry("currency",b.currency),Map.entry("status",b.status.name()),Map.entry("fulfilmentStatus",b.fulfilmentStatus.name()))).toList();
  }
  @PatchMapping("/{reference}/partner-confirmation")
  Map<String,String> partnerConfirmation(@PathVariable String reference,@RequestParam boolean confirmed){
