@@ -105,7 +105,7 @@ class BookingOperations {
   return new Checkout(b.id,b.bookingReference,p.razorpayOrderId,gateway.keyId(),gateway.minorUnits(p.amount),p.currency,b.product.name);
  }
  @Transactional(readOnly=true) List<Map<String,Object>> mine(UUID userId){
-  return bookings.findAllByCustomerIdOrderByCreatedAtDesc(userId).stream().map(b->Map.<String,Object>of("bookingReference",b.bookingReference,"productName",b.product.name(),"productType",b.product.type.name(),"quantity",b.quantity,"travelDate",b.travelDate,"totalAmount",b.totalAmount,"currency",b.currency,"status",b.status,"fulfilmentStatus",b.fulfilmentStatus)).toList();
+  return bookings.findAllByCustomerIdOrderByCreatedAtDesc(userId).stream().map(b->Map.<String,Object>ofEntries(Map.entry("bookingReference",b.bookingReference),Map.entry("productName",b.product.name()),Map.entry("productType",b.product.type.name()),Map.entry("quantity",b.quantity),Map.entry("travelDate",b.travelDate),Map.entry("endDate",Objects.toString(b.endDate,"")),Map.entry("guestCount",Objects.toString(b.guestCount,"")),Map.entry("pickupLocation",Objects.toString(b.pickupLocation,"")),Map.entry("dropoffLocation",Objects.toString(b.dropoffLocation,"")),Map.entry("serviceTime",Objects.toString(b.serviceTime,"")),Map.entry("contactPhone",Objects.toString(b.contactPhone,"")),Map.entry("totalAmount",b.totalAmount),Map.entry("currency",b.currency),Map.entry("status",b.status.name()),Map.entry("fulfilmentStatus",b.fulfilmentStatus.name()))).toList();
  }
  @Transactional void verify(UUID userId,String order,String payment,String signature){
   PaymentRecord p=payments.findByRazorpayOrderId(order).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Payment order not found."));

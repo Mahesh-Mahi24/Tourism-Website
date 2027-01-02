@@ -27,12 +27,14 @@
     const extra = {};
     let checkOut, guests, pickup, dropoff, pickupTime, contactPhone;
     if (product.type === "PARTNER_HOTEL") {
+      const phoneLabel=el("label","","Contact phone");contactPhone=el("input");contactPhone.type="tel";contactPhone.required=true;contactPhone.pattern="[+]?[0-9]{10,15}";contactPhone.placeholder="+919876543210";phoneLabel.append(contactPhone);controls.append(phoneLabel);
       const endLabel=el("label","","Check-out date");checkOut=el("input");checkOut.type="date";checkOut.required=true;checkOut.min=date.min;
       date.addEventListener("change",()=>{checkOut.min=date.value;});endLabel.append(checkOut);
       const guestLabel=el("label","","Guests");guests=el("input");guests.type="number";guests.min="1";guests.max="20";guests.value="2";guests.required=true;guestLabel.append(guests);
       controls.append(endLabel,guestLabel);
     }
     if (product.type === "PARTNER_CAB") {
+      const phoneLabel=el("label","","Contact phone");contactPhone=el("input");contactPhone.type="tel";contactPhone.required=true;contactPhone.pattern="[+]?[0-9]{10,15}";contactPhone.placeholder="+919876543210";phoneLabel.append(contactPhone);controls.append(phoneLabel);
       const pickupLabel=el("label","","Pickup location");pickup=el("input");pickup.type="text";pickup.maxLength=240;pickup.required=true;pickup.placeholder="Pickup address";pickupLabel.append(pickup);
       const dropLabel=el("label","","Drop-off location");dropoff=el("input");dropoff.type="text";dropoff.maxLength=240;dropoff.required=true;dropoff.placeholder="Destination address";dropLabel.append(dropoff);
       const timeLabel=el("label","","Pickup time");pickupTime=el("input");pickupTime.type="time";pickupTime.required=true;timeLabel.append(pickupTime);
