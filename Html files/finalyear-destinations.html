@@ -5,28 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Explore India | Incredible India</title>
     <meta name="description" content="Explore iconic Indian destinations and find inspiration for your next journey.">
-    <meta name="theme-color" content="#172c3d">
+    <meta name="theme-color" content="#152a36">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS%20files/finalyear-destinations.css">
-    <link rel="stylesheet" href="../CSS%20files/premium-redesign.css">
+    <link rel="stylesheet" href="../CSS%20files/professional-experience.css">
     <link rel="stylesheet" href="../CSS%20files/jquery.flipster.min.css">
 </head>
-<body>
-    <header class="destination-header">
-        <div class="logo">Incredible India</div>
-        <nav aria-label="Main navigation">
-            <a class="nav-link" href="finalyear.html">Home</a>
-            <a class="nav-link" href="#destination-carousel" aria-current="page">Destinations</a>
-            <a class="nav-link" href="finalyear-sign%20in-page.html">Sign in</a>
+<body class="destination-page">
+    <header class="site-header">
+        <a class="site-brand" href="finalyear.html" aria-label="Incredible India home">
+            <span class="site-brand__mark"><span>I</span></span>
+            <span class="site-brand__name">Incredible India</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="finalyear.html">Home</a>
+            <a href="#destination-carousel" aria-current="page">Destinations</a>
+            <a href="finalyear-sign%20in-page.html">Sign in</a>
         </nav>
-    </header>
+        <div class="site-header__actions">
+            <a class="site-header__login" href="finalyear.html">Back to home</a>
+        </div>
+    </header>der>
 
-    <h1 id="destination-carousel">Begin your journey with us</h1>
+    <section class="destination-page__intro" id="destination-carousel">
+        <p class="ii-kicker">A country waiting to be discovered</p>
+        <h1>Explore the extraordinary</h1>
+        <p>Move through India’s most memorable places — from monumental heritage to coastlines, forests and quiet escapes.</p>
+    </section>
     <div class="hero">
         <div class="carousel">
             <ul>
                 <li>
                     <div class="image-container">
-                        <h3 class="image-name" style="color: white;">Taj Mahal</h3>
+                        <h3 class="image-name">Taj Mahal</h3>
                         <img src="../Images/taj-mahal.avif" alt="Taj Mahal">
                     </div>
                 </li>
@@ -43,7 +56,7 @@
                 <li>
                     <div class="image-container">
                         <h3 class="image-name" style="color: white;">Goa</h3>
-                        <img src="../Images/goa-beaches.jpg" alt="Varanasi ghats">
+                        <img src="../Images/goa-beaches.jpg" alt="Goa coastline">
                     </div>
                 </li>
 
@@ -51,7 +64,7 @@
                 <li>
                     <div class="image-container">
                         <h3 class="image-name" style="color: white;">Varanasi Ghats</h3>
-                        <img src="../Images/varanasi-gharts.jpg" alt="Goa">
+                        <img src="../Images/varanasi-gharts.jpg" alt="Varanasi riverfront ghats">
                     </div>
                 </li>
 
@@ -204,7 +217,7 @@
                     fill-rule="evenodd"
                     ></path>
                 </svg>
-                </button></a>
+                </a>
 
           </div>
 
