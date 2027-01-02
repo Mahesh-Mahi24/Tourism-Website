@@ -13,7 +13,7 @@ public class Booking {
  @Column(length=240) String pickupLocation;
  @Column(length=240) String dropoffLocation;
  LocalTime serviceTime;
- @Column(length=500) String customerNotes;
+ @Column(length=500) String customerNotes;\n @Column(length=24) String contactPhone;
  @Column(nullable=false,precision=12,scale=2) BigDecimal totalAmount;
  @Column(nullable=false,length=3) String currency;
  @Enumerated(EnumType.STRING) @Column(nullable=false,length=24) BookingStatus status=BookingStatus.PENDING_PAYMENT;
@@ -21,5 +21,5 @@ public class Booking {
  @Column(nullable=false) Instant createdAt=Instant.now();
  @Version long version;
  protected Booking(){}
- Booking(String ref,AppUser u,TravelProduct p,int q,LocalDate d,LocalDate end,Integer guests,String pickup,String dropoff,LocalTime time,String notes,BigDecimal total){bookingReference=ref;customer=u;product=p;quantity=q;travelDate=d;endDate=end;guestCount=guests;pickupLocation=pickup;dropoffLocation=dropoff;serviceTime=time;customerNotes=notes;totalAmount=total;currency=p.currency;fulfilmentStatus=p.type==ProductType.OWN_PACKAGE?FulfilmentStatus.OWN_OPERATIONS:FulfilmentStatus.PARTNER_CONFIRMATION_REQUIRED;}
+ Booking(String ref,AppUser u,TravelProduct p,int q,LocalDate d,LocalDate end,Integer guests,String pickup,String dropoff,LocalTime time,String notes,String phone,BigDecimal total){bookingReference=ref;customer=u;product=p;quantity=q;travelDate=d;endDate=end;guestCount=guests;pickupLocation=pickup;dropoffLocation=dropoff;serviceTime=time;customerNotes=notes;contactPhone=phone;totalAmount=total;currency=p.currency;fulfilmentStatus=p.type==ProductType.OWN_PACKAGE?FulfilmentStatus.OWN_OPERATIONS:FulfilmentStatus.PARTNER_CONFIRMATION_REQUIRED;}
 }

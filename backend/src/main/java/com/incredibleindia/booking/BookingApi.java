@@ -79,19 +79,19 @@ class BookingOperations {
  private final UserRepository users;private final ProductRepository products;private final BookingRepository bookings;private final PaymentRepository payments;private final WebhookEventRepository events;private final RazorpayGateway gateway;
  BookingOperations(UserRepository u,ProductRepository p,BookingRepository b,PaymentRepository pay,WebhookEventRepository e,RazorpayGateway g){users=u;products=p;bookings=b;payments=pay;events=e;gateway=g;}
  record Checkout(UUID bookingId,String bookingReference,String razorpayOrderId,String razorpayKeyId,long amount,String currency,String productName){}
- @Transactional Checkout checkout(UUID userId,UUID productId,int quantity,LocalDate date,LocalDate endDate,Integer guestCount,String pickupLocation,String dropoffLocation,LocalTime serviceTime,String customerNotes){
+ @Transactional Checkout checkout(UUID userId,UUID productId,int quantity,LocalDate date,LocalDate endDate,Integer guestCount,String pickupLocation,String dropoffLocation,LocalTime serviceTime,String customerNotes,String contactPhone){
   if(quantity<1||quantity>12||date==null||date.isBefore(LocalDate.now()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Select a valid future date and quantity (1–12).");
   AppUser user=users.findById(userId).orElseThrow(()->new ResponseStatusException(HttpStatus.UNAUTHORIZED));
   TravelProduct p=products.findLockedById(productId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Product not found."));
   if(!p.active())throw new ResponseStatusException(HttpStatus.GONE,"This offer is no longer available.");
   if(!"INR".equals(p.currency()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Only INR payments are currently enabled.");
-  if(p.type()==ProductType.PARTNER_HOTEL&&(endDate==null||!endDate.isAfter(date)||guestCount==null||guestCount<1))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Hotels require a check-out date after check-in and at least one guest.");
+  if((p.type()==ProductType.PARTNER_HOTEL||p.type()==ProductType.PARTNER_CAB)&&(contactPhone==null||!contactPhone.matches("[+]?[0-9]{10,15}")) )throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Enter a valid contact phone number for partner bookings.");\n  if(p.type()==ProductType.PARTNER_HOTEL&&(endDate==null||!endDate.isAfter(date)||guestCount==null||guestCount<1))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Hotels require a check-out date after check-in and at least one guest.");
   if(p.type()==ProductType.PARTNER_CAB&&(pickupLocation==null||pickupLocation.isBlank()||dropoffLocation==null||dropoffLocation.isBlank()||serviceTime==null))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Cab bookings require pickup, drop-off and pickup time.");
   if(p.available()<quantity)throw new ResponseStatusException(HttpStatus.CONFLICT,"Not enough availability.");
   p.availableUnits-=quantity;
   BigDecimal total=p.price().multiply(BigDecimal.valueOf(quantity));
   String ref="II"+UUID.randomUUID().toString().replace("-","").substring(0,16).toUpperCase(Locale.ROOT);
-  Booking b=bookings.save(new Booking(ref,user,p,quantity,date,endDate,guestCount,pickupLocation,dropoffLocation,serviceTime,customerNotes,total));
+  Booking b=bookings.save(new Booking(ref,user,p,quantity,date,endDate,guestCount,pickupLocation,dropoffLocation,serviceTime,customerNotes,contactPhone,total));
   RazorpayGateway.Order order=gateway.create(total,p.currency(),ref);
   payments.save(new PaymentRecord(b,order.id(),total,p.currency()));
   return new Checkout(b.id,ref,order.id(),gateway.keyId(),order.amount(),order.currency(),p.name());
@@ -127,9 +127,9 @@ class BookingOperations {
 @RestController @RequestMapping("/api/bookings")
 class BookingApi {
  private final BookingOperations ops;BookingApi(BookingOperations o){ops=o;}
- record CheckoutRequest(@NotNull UUID productId,@Min(1) @Max(12) int quantity,@NotNull LocalDate travelDate,LocalDate endDate,@Min(1) @Max(20) Integer guestCount,@Size(max=240) String pickupLocation,@Size(max=240) String dropoffLocation,LocalTime serviceTime,@Size(max=500) String customerNotes){}
+ record CheckoutRequest(@NotNull UUID productId,@Min(1) @Max(12) int quantity,@NotNull LocalDate travelDate,LocalDate endDate,@Min(1) @Max(20) Integer guestCount,@Size(max=240) String pickupLocation,@Size(max=240) String dropoffLocation,LocalTime serviceTime,@Size(max=500) String customerNotes,@Pattern(regexp="[+]?[0-9]{10,15}") String contactPhone){}
  record VerifyRequest(@NotBlank String razorpayOrderId,@NotBlank String razorpayPaymentId,@NotBlank String razorpaySignature){}
- @PostMapping("/checkout") BookingOperations.Checkout checkout(@AuthenticationPrincipal String id,@Valid @RequestBody CheckoutRequest r){return ops.checkout(UUID.fromString(id),r.productId(),r.quantity(),r.travelDate(),r.endDate(),r.guestCount(),r.pickupLocation(),r.dropoffLocation(),r.serviceTime(),r.customerNotes());}
+ @PostMapping("/checkout") BookingOperations.Checkout checkout(@AuthenticationPrincipal String id,@Valid @RequestBody CheckoutRequest r){return ops.checkout(UUID.fromString(id),r.productId(),r.quantity(),r.travelDate(),r.endDate(),r.guestCount(),r.pickupLocation(),r.dropoffLocation(),r.serviceTime(),r.customerNotes(),r.contactPhone());}
  @PostMapping("/{reference}/retry-payment") BookingOperations.Checkout retry(@AuthenticationPrincipal String id,@PathVariable String reference){return ops.retry(UUID.fromString(id),reference);}
  @PostMapping("/verify-payment") void verify(@AuthenticationPrincipal String id,@Valid @RequestBody VerifyRequest r){ops.verify(UUID.fromString(id),r.razorpayOrderId(),r.razorpayPaymentId(),r.razorpaySignature());}
  @GetMapping("/mine") List<Map<String,Object>> mine(@AuthenticationPrincipal String id){return ops.mine(UUID.fromString(id));}
@@ -161,7 +161,7 @@ class AdminProductsApi {
 class AdminBookingsApi {
  private final BookingRepository bookings;AdminBookingsApi(BookingRepository b){bookings=b;}
  @GetMapping @Transactional(readOnly=true) List<Map<String,Object>> all(){
-  return bookings.findAll().stream().map(b->Map.<String,Object>ofEntries(Map.entry("bookingReference",b.bookingReference),Map.entry("customerName",b.customer.fullName),Map.entry("customerEmail",b.customer.email),Map.entry("productName",b.product.name),Map.entry("productType",b.product.type.name()),Map.entry("travelDate",b.travelDate),Map.entry("endDate",Objects.toString(b.endDate,"")),Map.entry("guestCount",Objects.toString(b.guestCount,"")),Map.entry("pickupLocation",Objects.toString(b.pickupLocation,"")),Map.entry("dropoffLocation",Objects.toString(b.dropoffLocation,"")),Map.entry("serviceTime",Objects.toString(b.serviceTime,"")),Map.entry("quantity",b.quantity),Map.entry("totalAmount",b.totalAmount),Map.entry("currency",b.currency),Map.entry("status",b.status.name()),Map.entry("fulfilmentStatus",b.fulfilmentStatus.name()))).toList();
+  return bookings.findAll().stream().map(b->Map.<String,Object>ofEntries(Map.entry("bookingReference",b.bookingReference),Map.entry("customerName",b.customer.fullName),Map.entry("customerEmail",b.customer.email),Map.entry("productName",b.product.name),Map.entry("productType",b.product.type.name()),Map.entry("travelDate",b.travelDate),Map.entry("endDate",Objects.toString(b.endDate,"")),Map.entry("guestCount",Objects.toString(b.guestCount,"")),Map.entry("pickupLocation",Objects.toString(b.pickupLocation,"")),Map.entry("dropoffLocation",Objects.toString(b.dropoffLocation,"")),Map.entry("serviceTime",Objects.toString(b.serviceTime,"")),Map.entry("contactPhone",Objects.toString(b.contactPhone,"")),Map.entry("quantity",b.quantity),Map.entry("totalAmount",b.totalAmount),Map.entry("currency",b.currency),Map.entry("status",b.status.name()),Map.entry("fulfilmentStatus",b.fulfilmentStatus.name()))).toList();
  }
  @Transactional
  @PatchMapping("/{reference}/partner-confirmation")

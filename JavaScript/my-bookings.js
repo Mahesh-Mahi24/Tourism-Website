@@ -11,7 +11,7 @@
   rows.forEach(b=>{
    const card=document.createElement("article");card.className="booking-row";
    const info=document.createElement("div"),title=document.createElement("h2"),meta=document.createElement("p"),ref=document.createElement("p");
-   title.textContent=b.productName;meta.textContent=b.travelDate+(b.endDate?" to "+b.endDate:"")+" · "+b.quantity+" item(s)"+(b.guestCount?" · "+b.guestCount+" guests":"")+(b.pickupLocation?" · "+b.pickupLocation+" → "+b.dropoffLocation:"")+(b.serviceTime?" · "+b.serviceTime:"")+" · "+fmt(b.totalAmount,b.currency);
+   title.textContent=b.productName;meta.textContent=b.travelDate+(b.endDate?" to "+b.endDate:"")+" · "+b.quantity+" item(s)"+(b.guestCount?" · "+b.guestCount+" guests":"")+(b.pickupLocation?" · "+b.pickupLocation+" → "+b.dropoffLocation:"")+(b.serviceTime?" · "+b.serviceTime:"")+(b.contactPhone?" · "+b.contactPhone:"")+" · "+fmt(b.totalAmount,b.currency);
    ref.textContent="Booking reference: "+b.bookingReference+" · Fulfilment: "+b.fulfilmentStatus;
    info.append(title,meta,ref);const status=document.createElement("span");status.className="booking-row__status";status.textContent=b.status;
    card.append(info,status);
