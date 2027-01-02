@@ -7,7 +7,13 @@ public class Booking {
  @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="customer_id") AppUser customer;
  @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="product_id") TravelProduct product;
  @Column(nullable=false) int quantity;
- @Column(nullable=false) LocalDate travelDate;\n LocalDate endDate;\n Integer guestCount;\n @Column(length=240) String pickupLocation;\n @Column(length=240) String dropoffLocation;\n LocalTime serviceTime;\n @Column(length=500) String customerNotes;
+ @Column(nullable=false) LocalDate travelDate;
+ LocalDate endDate;
+ Integer guestCount;
+ @Column(length=240) String pickupLocation;
+ @Column(length=240) String dropoffLocation;
+ LocalTime serviceTime;
+ @Column(length=500) String customerNotes;
  @Column(nullable=false,precision=12,scale=2) BigDecimal totalAmount;
  @Column(nullable=false,length=3) String currency;
  @Enumerated(EnumType.STRING) @Column(nullable=false,length=24) BookingStatus status=BookingStatus.PENDING_PAYMENT;

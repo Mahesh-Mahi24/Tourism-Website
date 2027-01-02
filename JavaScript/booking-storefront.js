@@ -43,9 +43,9 @@
     button.type = "button"; button.disabled = product.availableUnits < 1;
     button.addEventListener("click", async () => {
       if (!date.value || !quantity.reportValidity()) { date.reportValidity(); return; }
-      button.disabled = true; button.textContent = "Preparing secure checkout…";
       if (product.type === "PARTNER_HOTEL" && (!checkOut.value || checkOut.value <= date.value || !guests.reportValidity())) { if(!checkOut.value || checkOut.value <= date.value) checkOut.reportValidity(); return; }
       if (product.type === "PARTNER_CAB" && (!pickup.reportValidity() || !dropoff.reportValidity() || !pickupTime.reportValidity())) return;
+      button.disabled = true; button.textContent = "Preparing secure checkout…";
       if (product.type === "PARTNER_HOTEL") Object.assign(extra,{endDate:checkOut.value,guestCount:Number(guests.value)});
       if (product.type === "PARTNER_CAB") Object.assign(extra,{pickupLocation:pickup.value,dropoffLocation:dropoff.value,serviceTime:pickupTime.value});
       try { await window.TravelAPI.startCheckout(product.id, Number(quantity.value), date.value, extra); }
