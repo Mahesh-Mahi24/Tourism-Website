@@ -5,37 +5,90 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Incredible India | Discover the Extraordinary</title>
     <meta name="description" content="Discover India through unforgettable destinations, local stays, dining and travel experiences.">
-    <meta name="theme-color" content="#172c3d">
+    <meta name="theme-color" content="#152a36">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS%20files/finalyear.css">
-    <link rel="stylesheet" href="../CSS%20files/premium-redesign.css">
+    <link rel="stylesheet" href="../CSS%20files/professional-experience.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 </head>
 <body>
-    <header>
-        <div class="logo animate__animated animate__fadeIn">Incredible India</div>
-        <nav>
-            <a href="#" class="nav-link animate__animated animate__fadeIn">Home</a>
-            <a href="#" class="nav-link animate__animated animate__fadeIn">Reviews</a>
-            <a href="#" class="nav-link animate__animated animate__fadeIn">Gallery</a>
-            <a href="#" class="nav-link animate__animated animate__fadeIn">About</a>
+    <header class="site-header">
+        <a class="site-brand" href="finalyear.html" aria-label="Incredible India home">
+            <span class="site-brand__mark"><span>I</span></span>
+            <span class="site-brand__name">Incredible India</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="#top" aria-current="page">Home</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#reviews">Stories</a>
+            <a href="#gallery">Journal</a>
+            <a href="finalyear-destinations.html">Explore</a>
         </nav>
-        <div class="search-bar animate__animated animate__fadeIn">
-            <input type="search" placeholder="Search destinations" aria-label="Search destinations">
-            <button>Search</button>
+        <div class="site-header__actions">
+            <div class="search-bar site-header__search">
+                <input type="search" placeholder="Find a destination" aria-label="Search destinations">
+                <button type="button" aria-label="Search destinations">⌕</button>
+            </div>
+            <a class="site-header__login" href="finalyear-sign%20in-page.html">Sign in</a>
         </div>
-    </header>
+    </header>der>
+
+    <section class="ii-hero" aria-labelledby="hero-title">
+        <div class="ii-hero__content">
+            <p class="ii-kicker">The art of travelling India</p>
+            <h1 id="hero-title">Find your own <em>extraordinary.</em></h1>
+            <p class="ii-hero__lead">From quiet backwaters to cities shaped by centuries, discover journeys that bring you closer to the soul of India.</p>
+            <div class="ii-hero__actions">
+                <a class="ii-button" href="#destinations">Explore destinations <span aria-hidden="true">&nbsp;↗</span></a>
+                <a class="ii-button ii-button--outline" href="finalyear-destinations.html">View the collection</a>
+            </div>
+        </div>
+        <span class="ii-hero__note">Curated journeys · India</span>
+    </section>
 
     <main>
-        <h1 class="animate__animated animate__fadeInDown">Popular Indian Destinations</h1>
-        <div class="destinations" id="destinationsContainer"></div>
-        <button class="show-more-btn animate__animated animate__fadeInUp" id="showMoreBtn">Show More</button>
+        <section class="ii-section" id="destinations" aria-labelledby="destinations-title">
+            <div class="ii-section__intro">
+                <p class="ii-kicker">Places worth the journey</p>
+                <h2 id="destinations-title">A country of a thousand stories</h2>
+                <p>Explore handpicked places across India, each with its own rhythm, character and unforgettable moments.</p>
+            </div>
+            <div class="destinations" id="destinationsContainer"></div>
+            <button class="show-more-btn" id="showMoreBtn" type="button">Discover more places <span aria-hidden="true">&nbsp;↗</span></button>
+        </section>
 
-        <h2 id="reviews" class="animate__animated animate__fadeInDown">Stories from our travellers</h2>
-        <div class="reviews" id="reviewsContainer"></div>
+        <section class="ii-section ii-section--paper" id="reviews" aria-labelledby="reviews-title">
+            <div class="ii-section__inner">
+                <div class="ii-section__intro">
+                    <p class="ii-kicker">Notes from the road</p>
+                    <h2 id="reviews-title">Journeys remembered</h2>
+                    <p>Experiences shared by travellers who found something special along the way.</p>
+                </div>
+                <div class="reviews" id="reviewsContainer"></div>
+            </div>
+        </section>
 
-        <h2 id="gallery" class="animate__animated animate__fadeInDown">A glimpse of India</h2>
-        <div class="gallery" id="galleryContainer"></div>
-    </main>
+        <section class="ii-section" id="gallery" aria-labelledby="gallery-title">
+            <div class="ii-section__intro">
+                <p class="ii-kicker">A visual journal</p>
+                <h2 id="gallery-title">India, in moments</h2>
+                <p>A glimpse of the landscapes, architecture and everyday beauty waiting to be discovered.</p>
+            </div>
+            <div class="gallery" id="galleryContainer"></div>
+        </section>
+
+        <section class="ii-section ii-section--tight">
+            <div class="ii-cta-band">
+                <div>
+                    <h2>Your next story begins somewhere in India.</h2>
+                    <p>Browse the collection and find the place that feels like yours.</p>
+                </div>
+                <a class="ii-button" href="finalyear-destinations.html">Start exploring&nbsp; ↗</a>
+            </div>
+        </section>
+    </main>ain>
 
 
     <!--Destination Booking-->
@@ -401,67 +454,41 @@
 </div>
 
 
-<!--Footer Section-->
+<!-- Site footer -->
     <footer class="site-footer">
-        <div class="footer-content">
-          <div class="footer-section">
-            <h3>About Us</h3>
-            <ul>
-              <li><a href="#">Our Story</a></li>
-              <li><a href="#">Team</a></li>
-              <li><a href="#">Careers</a></li>
-              <li><a href="#">Press</a></li>
-            </ul>
-          </div>
-          <div class="footer-section">
-            <h3>Destinations</h3>
-            <ul>
-              <li><a href="#">Popular Places</a></li>
-              <li><a href="#">Featured Tours</a></li>
-              <li><a href="#">Hidden Gems</a></li>
-              <li><a href="#">Travel Guides</a></li>
-            </ul>
-          </div>
-          <div class="footer-section">
-            <h3>Support</h3>
-            <ul>
-              <li><a href="#">FAQs</a></li>
-              <li><a href="#">Contact Us</a></li>
-              <li><a href="#">Booking Policy</a></li>
-              <li><a href="#">Privacy Policy</a></li>
-            </ul>
-          </div>
-          <div class="footer-section">
-            <h3>Partners</h3>
-            <ul>
-              <li><a href="#">Hotels</a></li>
-              <li><a href="#">Airlines</a></li>
-              <li><a href="#">Car Rentals</a></li>
-              <li><a href="#">Affiliate Program</a></li>
-            </ul>
-          </div>
-          <div class="footer-section">
-            <h3>Newsletter</h3>
-            <p>Subscribe for travel tips and exclusive deals!</p>
-            <form class="newsletter-form">
-              <input type="email" placeholder="Your email address" required>
-              <button type="submit">Subscribe</button>
-            </form>
-          </div>
+        <div class="site-footer__inner">
+            <div>
+                <div class="site-footer__brand">Incredible India</div>
+                <p class="site-footer__about">Thoughtfully curated journeys through the places, people and stories that make India extraordinary.</p>
+            </div>
+            <div>
+                <h3>Discover</h3>
+                <ul>
+                    <li><a href="#destinations">Popular destinations</a></li>
+                    <li><a href="finalyear-destinations.html">Explore India</a></li>
+                    <li><a href="#gallery">Travel journal</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Your journey</h3>
+                <ul>
+                    <li><a href="finalyear-sign%20in-page.html">Sign in / Join</a></li>
+                    <li><a href="#reviews">Traveller stories</a></li>
+                    <li><a href="#top">Back to top</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Travel beautifully</h3>
+                <p class="site-footer__about">Slow down, look closer and experience more of the places you visit.</p>
+            </div>
         </div>
-        <div class="footer-bottom">
-          <p>&copy; 2023 Incredible India. All rights reserved.</p>
-          <div class="social-icons">
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-          </div>
+        <div class="site-footer__bottom">
+            <span>© 2027 Incredible India. All rights reserved.</span>
+            <span>Made for curious travellers.</span>
         </div>
-      </footer>
+    </footer>
 
-    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
-    <script src="../JavaScript/finalyear.js"></script>
+        <script src="../JavaScript/finalyear.js"></script>
 <!--
     <script>
       function openHotelBookingModal(hotelName, price) {
