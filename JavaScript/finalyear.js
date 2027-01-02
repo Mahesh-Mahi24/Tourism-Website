@@ -450,16 +450,26 @@ let displayedDestinations = 8;
 
 // Create destination card
 function createDestinationCard(destination, index) {
-    const card = document.createElement('div');
-    card.className = 'destination animate__animated animate__fadeIn';
-    card.style.animationDelay = `${index * 0.1}s`;
+    const card = document.createElement('article');
+    card.className = 'destination destination-card';
+    card.style.animationDelay = `${Math.min(index, 8) * 0.06}s`;
     card.innerHTML = `
-        <img src="${destination.image}" alt="${destination.name}">
-        <div class="destination-info">
-            <h3>${destination.name}</h3>
-            <span class="price">₹${destination.price}</span>
-            <span class="rating">★ ${destination.rating} (${destination.reviews} reviews)</span>
-            <button class="book-btn" onclick="openModal('${destination.name}')">Book Now</button>
+        <div class="destination-card__media">
+            <img src="${destination.image}" alt="${destination.name}" loading="lazy">
+        </div>
+        <div class="destination-card__body">
+            <div class="destination-card__eyebrow">
+                <span>India · Curated escape</span>
+                <span aria-label="Rated ${destination.rating} out of 5">★ ${destination.rating}</span>
+            </div>
+            <h3 class="destination-card__title">${destination.name}</h3>
+            <div class="destination-card__meta">
+                <span class="destination-card__price"><small>Starting from</small>₹${Number(destination.price).toLocaleString('en-IN')}</span>
+                <span class="destination-card__rating">${Number(destination.reviews).toLocaleString('en-IN')} reviews</span>
+            </div>
+            <button class="destination-card__book" type="button" onclick="openModal('${destination.name.replace(/'/g, "\\'")}')">
+                <span>Explore this place</span><span aria-hidden="true">↗</span>
+            </button>
         </div>
     `;
     return card;
@@ -467,12 +477,17 @@ function createDestinationCard(destination, index) {
 
 // Create review card
 function createReviewCard(review, index) {
-    const card = document.createElement('div');
-    card.className = 'review animate__animated animate__fadeIn';
-    card.style.animationDelay = `${index * 0.1}s`;
+    const card = document.createElement('article');
+    card.className = 'review review-card';
+    card.style.animationDelay = `${Math.min(index, 6) * 0.06}s`;
+    const initial = review.name.trim().charAt(0).toUpperCase();
     card.innerHTML = `
-        <h4>${review.name} ${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</h4>
-        <p>${review.text}</p>
+        <div class="review-card__stars" aria-label="${review.rating} out of 5 stars">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
+        <blockquote class="review-card__quote">“${review.text}”</blockquote>
+        <div class="review-card__person">
+            <span class="review-card__avatar" aria-hidden="true">${initial}</span>
+            <span><span class="review-card__name">${review.name}</span><br><span class="review-card__label">Verified traveller</span></span>
+        </div>
     `;
     return card;
 }
@@ -480,13 +495,10 @@ function createReviewCard(review, index) {
 // Create gallery item
 function createGalleryItem(imageSrc, index) {
     const item = document.createElement('div');
-    item.className = 'gallery-item animate__animated animate__fadeIn';
-    item.style.animationDelay = `${index * 0.1}s`;
-    item.innerHTML = `<img src="${imageSrc}" alt="Gallery image ${index + 1}">`;
+    item.className = 'gallery-item';
+    item.innerHTML = `<img src="${imageSrc}" alt="India travel moment ${index + 1}" loading="lazy">`;
     return item;
 }
-
-
 
 // Display destinations
 function displayDestinations() {
